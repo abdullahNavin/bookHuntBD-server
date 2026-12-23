@@ -9,6 +9,7 @@ export async function getUserProfile(userId: string) {
             email: true,
             image: true,
             createdAt: true,
+            role: true,
         },
     });
     return user;
@@ -16,7 +17,7 @@ export async function getUserProfile(userId: string) {
 
 export async function updateUserProfile(
     userId: string,
-    data: { name?: string; image?: string }
+    data: { name?: string; image?: string | null }
 ) {
     const user = await prisma.user.update({
         where: { id: userId },
@@ -27,6 +28,7 @@ export async function updateUserProfile(
             email: true,
             image: true,
             createdAt: true,
+            role: true,
         },
     });
     return user;

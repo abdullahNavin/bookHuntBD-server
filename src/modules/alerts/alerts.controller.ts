@@ -1,6 +1,9 @@
-import { Router } from "express";
+import { Router, type Router as ExpressRouter } from "express";
 import { requireAuth } from "../../middleware/auth.middleware.js";
 import { validate } from "../../middleware/validate.js";
+import { idParamsSchema } from "../../middleware/params.schema.js";
+import { logEvent } from "../../lib/logger.js";
+import { ListingReferenceError } from "../../lib/listing-reference.js";
 import { createAlertSchema, updateAlertSchema } from "./alerts.schema.js";
 import {
     createAlert,
@@ -21,7 +24,11 @@ router.post(
             const alert = await createAlert(req.user!.id, req.body);
             res.status(201).json(alert);
         } catch (error) {
-            console.error("Create alert error:", error);
+            if (error instanceof ListingReferenceError) {
+                res.status(400).json({ error: error.message });
+                return;
+            }
+            logEvent("error", "alerts.create_failed", { requestId: req.requestId ?? null, errorType: error instanceof Error ? error.name : "UnknownError" });
             res.status(500).json({ error: "Failed to create alert" });
         }
     }
@@ -33,7 +40,7 @@ router.get("/", requireAuth, async (req, res) => {
         const alerts = await getAlerts(req.user!.id);
         res.json(alerts);
     } catch (error) {
-        console.error("Get alerts error:", error);
+        logEvent("error", "alerts.list_failed", { requestId: req.requestId ?? null, errorType: error instanceof Error ? error.name : "UnknownError" });
         res.status(500).json({ error: "Failed to get alerts" });
     }
 });
@@ -42,6 +49,7 @@ router.get("/", requireAuth, async (req, res) => {
 router.patch(
     "/:id",
     requireAuth,
+    validate({ params: idParamsSchema }),
     validate({ body: updateAlertSchema }),
     async (req, res) => {
         try {
@@ -52,14 +60,14 @@ router.patch(
             }
             res.json(alert);
         } catch (error) {
-            console.error("Update alert error:", error);
+            logEvent("error", "alerts.update_failed", { requestId: req.requestId ?? null, errorType: error instanceof Error ? error.name : "UnknownError" });
             res.status(500).json({ error: "Failed to update alert" });
         }
     }
 );
 
 // DELETE /alerts/:id — delete an alert
-router.delete("/:id", requireAuth, async (req, res) => {
+router.delete("/:id", requireAuth, validate({ params: idParamsSchema }), async (req, res) => {
     try {
         const alert = await deleteAlert(req.user!.id, req.params.id as string);
         if (!alert) {
@@ -68,9 +76,9 @@ router.delete("/:id", requireAuth, async (req, res) => {
         }
         res.json({ message: "Alert deleted" });
     } catch (error) {
-        console.error("Delete alert error:", error);
+        logEvent("error", "alerts.delete_failed", { requestId: req.requestId ?? null, errorType: error instanceof Error ? error.name : "UnknownError" });
         res.status(500).json({ error: "Failed to delete alert" });
     }
 });
 
-export const alertsRouter = router;
+export const alertsRouter: ExpressRouter = router;

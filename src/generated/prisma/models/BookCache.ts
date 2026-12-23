@@ -52,6 +52,8 @@ export type BookCacheMinAggregateOutputType = {
   link: string | null
   expiresAt: Date | null
   createdAt: Date | null
+  affiliateLink: string | null
+  listingId: string | null
 }
 
 export type BookCacheMaxAggregateOutputType = {
@@ -68,6 +70,8 @@ export type BookCacheMaxAggregateOutputType = {
   link: string | null
   expiresAt: Date | null
   createdAt: Date | null
+  affiliateLink: string | null
+  listingId: string | null
 }
 
 export type BookCacheCountAggregateOutputType = {
@@ -82,9 +86,11 @@ export type BookCacheCountAggregateOutputType = {
   discount: number
   image: number
   link: number
-  failedSites: number
   expiresAt: number
   createdAt: number
+  affiliateLink: number
+  failedSites: number
+  listingId: number
   _all: number
 }
 
@@ -115,6 +121,8 @@ export type BookCacheMinAggregateInputType = {
   link?: true
   expiresAt?: true
   createdAt?: true
+  affiliateLink?: true
+  listingId?: true
 }
 
 export type BookCacheMaxAggregateInputType = {
@@ -131,6 +139,8 @@ export type BookCacheMaxAggregateInputType = {
   link?: true
   expiresAt?: true
   createdAt?: true
+  affiliateLink?: true
+  listingId?: true
 }
 
 export type BookCacheCountAggregateInputType = {
@@ -145,9 +155,11 @@ export type BookCacheCountAggregateInputType = {
   discount?: true
   image?: true
   link?: true
-  failedSites?: true
   expiresAt?: true
   createdAt?: true
+  affiliateLink?: true
+  failedSites?: true
+  listingId?: true
   _all?: true
 }
 
@@ -249,9 +261,11 @@ export type BookCacheGroupByOutputType = {
   discount: number | null
   image: string | null
   link: string
-  failedSites: string[]
   expiresAt: Date
   createdAt: Date
+  affiliateLink: string | null
+  failedSites: string[]
+  listingId: string | null
   _count: BookCacheCountAggregateOutputType | null
   _avg: BookCacheAvgAggregateOutputType | null
   _sum: BookCacheSumAggregateOutputType | null
@@ -289,9 +303,12 @@ export type BookCacheWhereInput = {
   discount?: Prisma.FloatNullableFilter<"BookCache"> | number | null
   image?: Prisma.StringNullableFilter<"BookCache"> | string | null
   link?: Prisma.StringFilter<"BookCache"> | string
-  failedSites?: Prisma.StringNullableListFilter<"BookCache">
   expiresAt?: Prisma.DateTimeFilter<"BookCache"> | Date | string
   createdAt?: Prisma.DateTimeFilter<"BookCache"> | Date | string
+  affiliateLink?: Prisma.StringNullableFilter<"BookCache"> | string | null
+  failedSites?: Prisma.StringNullableListFilter<"BookCache">
+  listingId?: Prisma.StringNullableFilter<"BookCache"> | string | null
+  listing?: Prisma.XOR<Prisma.ListingNullableScalarRelationFilter, Prisma.ListingWhereInput> | null
 }
 
 export type BookCacheOrderByWithRelationInput = {
@@ -306,9 +323,12 @@ export type BookCacheOrderByWithRelationInput = {
   discount?: Prisma.SortOrderInput | Prisma.SortOrder
   image?: Prisma.SortOrderInput | Prisma.SortOrder
   link?: Prisma.SortOrder
-  failedSites?: Prisma.SortOrder
   expiresAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  affiliateLink?: Prisma.SortOrderInput | Prisma.SortOrder
+  failedSites?: Prisma.SortOrder
+  listingId?: Prisma.SortOrderInput | Prisma.SortOrder
+  listing?: Prisma.ListingOrderByWithRelationInput
 }
 
 export type BookCacheWhereUniqueInput = Prisma.AtLeast<{
@@ -327,9 +347,12 @@ export type BookCacheWhereUniqueInput = Prisma.AtLeast<{
   discount?: Prisma.FloatNullableFilter<"BookCache"> | number | null
   image?: Prisma.StringNullableFilter<"BookCache"> | string | null
   link?: Prisma.StringFilter<"BookCache"> | string
-  failedSites?: Prisma.StringNullableListFilter<"BookCache">
   expiresAt?: Prisma.DateTimeFilter<"BookCache"> | Date | string
   createdAt?: Prisma.DateTimeFilter<"BookCache"> | Date | string
+  affiliateLink?: Prisma.StringNullableFilter<"BookCache"> | string | null
+  failedSites?: Prisma.StringNullableListFilter<"BookCache">
+  listingId?: Prisma.StringNullableFilter<"BookCache"> | string | null
+  listing?: Prisma.XOR<Prisma.ListingNullableScalarRelationFilter, Prisma.ListingWhereInput> | null
 }, "id" | "query_site_link">
 
 export type BookCacheOrderByWithAggregationInput = {
@@ -344,9 +367,11 @@ export type BookCacheOrderByWithAggregationInput = {
   discount?: Prisma.SortOrderInput | Prisma.SortOrder
   image?: Prisma.SortOrderInput | Prisma.SortOrder
   link?: Prisma.SortOrder
-  failedSites?: Prisma.SortOrder
   expiresAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  affiliateLink?: Prisma.SortOrderInput | Prisma.SortOrder
+  failedSites?: Prisma.SortOrder
+  listingId?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.BookCacheCountOrderByAggregateInput
   _avg?: Prisma.BookCacheAvgOrderByAggregateInput
   _max?: Prisma.BookCacheMaxOrderByAggregateInput
@@ -369,9 +394,11 @@ export type BookCacheScalarWhereWithAggregatesInput = {
   discount?: Prisma.FloatNullableWithAggregatesFilter<"BookCache"> | number | null
   image?: Prisma.StringNullableWithAggregatesFilter<"BookCache"> | string | null
   link?: Prisma.StringWithAggregatesFilter<"BookCache"> | string
-  failedSites?: Prisma.StringNullableListFilter<"BookCache">
   expiresAt?: Prisma.DateTimeWithAggregatesFilter<"BookCache"> | Date | string
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"BookCache"> | Date | string
+  affiliateLink?: Prisma.StringNullableWithAggregatesFilter<"BookCache"> | string | null
+  failedSites?: Prisma.StringNullableListFilter<"BookCache">
+  listingId?: Prisma.StringNullableWithAggregatesFilter<"BookCache"> | string | null
 }
 
 export type BookCacheCreateInput = {
@@ -386,9 +413,11 @@ export type BookCacheCreateInput = {
   discount?: number | null
   image?: string | null
   link: string
-  failedSites?: Prisma.BookCacheCreatefailedSitesInput | string[]
   expiresAt: Date | string
   createdAt?: Date | string
+  affiliateLink?: string | null
+  failedSites?: Prisma.BookCacheCreatefailedSitesInput | string[]
+  listing?: Prisma.ListingCreateNestedOneWithoutCacheRowsInput
 }
 
 export type BookCacheUncheckedCreateInput = {
@@ -403,9 +432,11 @@ export type BookCacheUncheckedCreateInput = {
   discount?: number | null
   image?: string | null
   link: string
-  failedSites?: Prisma.BookCacheCreatefailedSitesInput | string[]
   expiresAt: Date | string
   createdAt?: Date | string
+  affiliateLink?: string | null
+  failedSites?: Prisma.BookCacheCreatefailedSitesInput | string[]
+  listingId?: string | null
 }
 
 export type BookCacheUpdateInput = {
@@ -420,9 +451,11 @@ export type BookCacheUpdateInput = {
   discount?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   link?: Prisma.StringFieldUpdateOperationsInput | string
-  failedSites?: Prisma.BookCacheUpdatefailedSitesInput | string[]
   expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  affiliateLink?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  failedSites?: Prisma.BookCacheUpdatefailedSitesInput | string[]
+  listing?: Prisma.ListingUpdateOneWithoutCacheRowsNestedInput
 }
 
 export type BookCacheUncheckedUpdateInput = {
@@ -437,9 +470,11 @@ export type BookCacheUncheckedUpdateInput = {
   discount?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   link?: Prisma.StringFieldUpdateOperationsInput | string
-  failedSites?: Prisma.BookCacheUpdatefailedSitesInput | string[]
   expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  affiliateLink?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  failedSites?: Prisma.BookCacheUpdatefailedSitesInput | string[]
+  listingId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type BookCacheCreateManyInput = {
@@ -454,9 +489,11 @@ export type BookCacheCreateManyInput = {
   discount?: number | null
   image?: string | null
   link: string
-  failedSites?: Prisma.BookCacheCreatefailedSitesInput | string[]
   expiresAt: Date | string
   createdAt?: Date | string
+  affiliateLink?: string | null
+  failedSites?: Prisma.BookCacheCreatefailedSitesInput | string[]
+  listingId?: string | null
 }
 
 export type BookCacheUpdateManyMutationInput = {
@@ -471,9 +508,10 @@ export type BookCacheUpdateManyMutationInput = {
   discount?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   link?: Prisma.StringFieldUpdateOperationsInput | string
-  failedSites?: Prisma.BookCacheUpdatefailedSitesInput | string[]
   expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  affiliateLink?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  failedSites?: Prisma.BookCacheUpdatefailedSitesInput | string[]
 }
 
 export type BookCacheUncheckedUpdateManyInput = {
@@ -488,9 +526,11 @@ export type BookCacheUncheckedUpdateManyInput = {
   discount?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   link?: Prisma.StringFieldUpdateOperationsInput | string
-  failedSites?: Prisma.BookCacheUpdatefailedSitesInput | string[]
   expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  affiliateLink?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  failedSites?: Prisma.BookCacheUpdatefailedSitesInput | string[]
+  listingId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type StringNullableListFilter<$PrismaModel = never> = {
@@ -519,9 +559,11 @@ export type BookCacheCountOrderByAggregateInput = {
   discount?: Prisma.SortOrder
   image?: Prisma.SortOrder
   link?: Prisma.SortOrder
-  failedSites?: Prisma.SortOrder
   expiresAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  affiliateLink?: Prisma.SortOrder
+  failedSites?: Prisma.SortOrder
+  listingId?: Prisma.SortOrder
 }
 
 export type BookCacheAvgOrderByAggregateInput = {
@@ -544,6 +586,8 @@ export type BookCacheMaxOrderByAggregateInput = {
   link?: Prisma.SortOrder
   expiresAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  affiliateLink?: Prisma.SortOrder
+  listingId?: Prisma.SortOrder
 }
 
 export type BookCacheMinOrderByAggregateInput = {
@@ -560,12 +604,24 @@ export type BookCacheMinOrderByAggregateInput = {
   link?: Prisma.SortOrder
   expiresAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  affiliateLink?: Prisma.SortOrder
+  listingId?: Prisma.SortOrder
 }
 
 export type BookCacheSumOrderByAggregateInput = {
   price?: Prisma.SortOrder
   oldPrice?: Prisma.SortOrder
   discount?: Prisma.SortOrder
+}
+
+export type BookCacheListRelationFilter = {
+  every?: Prisma.BookCacheWhereInput
+  some?: Prisma.BookCacheWhereInput
+  none?: Prisma.BookCacheWhereInput
+}
+
+export type BookCacheOrderByRelationAggregateInput = {
+  _count?: Prisma.SortOrder
 }
 
 export type BookCacheCreatefailedSitesInput = {
@@ -593,6 +649,204 @@ export type BookCacheUpdatefailedSitesInput = {
   push?: string | string[]
 }
 
+export type BookCacheCreateNestedManyWithoutListingInput = {
+  create?: Prisma.XOR<Prisma.BookCacheCreateWithoutListingInput, Prisma.BookCacheUncheckedCreateWithoutListingInput> | Prisma.BookCacheCreateWithoutListingInput[] | Prisma.BookCacheUncheckedCreateWithoutListingInput[]
+  connectOrCreate?: Prisma.BookCacheCreateOrConnectWithoutListingInput | Prisma.BookCacheCreateOrConnectWithoutListingInput[]
+  createMany?: Prisma.BookCacheCreateManyListingInputEnvelope
+  connect?: Prisma.BookCacheWhereUniqueInput | Prisma.BookCacheWhereUniqueInput[]
+}
+
+export type BookCacheUncheckedCreateNestedManyWithoutListingInput = {
+  create?: Prisma.XOR<Prisma.BookCacheCreateWithoutListingInput, Prisma.BookCacheUncheckedCreateWithoutListingInput> | Prisma.BookCacheCreateWithoutListingInput[] | Prisma.BookCacheUncheckedCreateWithoutListingInput[]
+  connectOrCreate?: Prisma.BookCacheCreateOrConnectWithoutListingInput | Prisma.BookCacheCreateOrConnectWithoutListingInput[]
+  createMany?: Prisma.BookCacheCreateManyListingInputEnvelope
+  connect?: Prisma.BookCacheWhereUniqueInput | Prisma.BookCacheWhereUniqueInput[]
+}
+
+export type BookCacheUpdateManyWithoutListingNestedInput = {
+  create?: Prisma.XOR<Prisma.BookCacheCreateWithoutListingInput, Prisma.BookCacheUncheckedCreateWithoutListingInput> | Prisma.BookCacheCreateWithoutListingInput[] | Prisma.BookCacheUncheckedCreateWithoutListingInput[]
+  connectOrCreate?: Prisma.BookCacheCreateOrConnectWithoutListingInput | Prisma.BookCacheCreateOrConnectWithoutListingInput[]
+  upsert?: Prisma.BookCacheUpsertWithWhereUniqueWithoutListingInput | Prisma.BookCacheUpsertWithWhereUniqueWithoutListingInput[]
+  createMany?: Prisma.BookCacheCreateManyListingInputEnvelope
+  set?: Prisma.BookCacheWhereUniqueInput | Prisma.BookCacheWhereUniqueInput[]
+  disconnect?: Prisma.BookCacheWhereUniqueInput | Prisma.BookCacheWhereUniqueInput[]
+  delete?: Prisma.BookCacheWhereUniqueInput | Prisma.BookCacheWhereUniqueInput[]
+  connect?: Prisma.BookCacheWhereUniqueInput | Prisma.BookCacheWhereUniqueInput[]
+  update?: Prisma.BookCacheUpdateWithWhereUniqueWithoutListingInput | Prisma.BookCacheUpdateWithWhereUniqueWithoutListingInput[]
+  updateMany?: Prisma.BookCacheUpdateManyWithWhereWithoutListingInput | Prisma.BookCacheUpdateManyWithWhereWithoutListingInput[]
+  deleteMany?: Prisma.BookCacheScalarWhereInput | Prisma.BookCacheScalarWhereInput[]
+}
+
+export type BookCacheUncheckedUpdateManyWithoutListingNestedInput = {
+  create?: Prisma.XOR<Prisma.BookCacheCreateWithoutListingInput, Prisma.BookCacheUncheckedCreateWithoutListingInput> | Prisma.BookCacheCreateWithoutListingInput[] | Prisma.BookCacheUncheckedCreateWithoutListingInput[]
+  connectOrCreate?: Prisma.BookCacheCreateOrConnectWithoutListingInput | Prisma.BookCacheCreateOrConnectWithoutListingInput[]
+  upsert?: Prisma.BookCacheUpsertWithWhereUniqueWithoutListingInput | Prisma.BookCacheUpsertWithWhereUniqueWithoutListingInput[]
+  createMany?: Prisma.BookCacheCreateManyListingInputEnvelope
+  set?: Prisma.BookCacheWhereUniqueInput | Prisma.BookCacheWhereUniqueInput[]
+  disconnect?: Prisma.BookCacheWhereUniqueInput | Prisma.BookCacheWhereUniqueInput[]
+  delete?: Prisma.BookCacheWhereUniqueInput | Prisma.BookCacheWhereUniqueInput[]
+  connect?: Prisma.BookCacheWhereUniqueInput | Prisma.BookCacheWhereUniqueInput[]
+  update?: Prisma.BookCacheUpdateWithWhereUniqueWithoutListingInput | Prisma.BookCacheUpdateWithWhereUniqueWithoutListingInput[]
+  updateMany?: Prisma.BookCacheUpdateManyWithWhereWithoutListingInput | Prisma.BookCacheUpdateManyWithWhereWithoutListingInput[]
+  deleteMany?: Prisma.BookCacheScalarWhereInput | Prisma.BookCacheScalarWhereInput[]
+}
+
+export type BookCacheCreateWithoutListingInput = {
+  id?: string
+  query: string
+  site: string
+  title: string
+  author?: string | null
+  publisher?: string | null
+  price: number
+  oldPrice?: number | null
+  discount?: number | null
+  image?: string | null
+  link: string
+  expiresAt: Date | string
+  createdAt?: Date | string
+  affiliateLink?: string | null
+  failedSites?: Prisma.BookCacheCreatefailedSitesInput | string[]
+}
+
+export type BookCacheUncheckedCreateWithoutListingInput = {
+  id?: string
+  query: string
+  site: string
+  title: string
+  author?: string | null
+  publisher?: string | null
+  price: number
+  oldPrice?: number | null
+  discount?: number | null
+  image?: string | null
+  link: string
+  expiresAt: Date | string
+  createdAt?: Date | string
+  affiliateLink?: string | null
+  failedSites?: Prisma.BookCacheCreatefailedSitesInput | string[]
+}
+
+export type BookCacheCreateOrConnectWithoutListingInput = {
+  where: Prisma.BookCacheWhereUniqueInput
+  create: Prisma.XOR<Prisma.BookCacheCreateWithoutListingInput, Prisma.BookCacheUncheckedCreateWithoutListingInput>
+}
+
+export type BookCacheCreateManyListingInputEnvelope = {
+  data: Prisma.BookCacheCreateManyListingInput | Prisma.BookCacheCreateManyListingInput[]
+  skipDuplicates?: boolean
+}
+
+export type BookCacheUpsertWithWhereUniqueWithoutListingInput = {
+  where: Prisma.BookCacheWhereUniqueInput
+  update: Prisma.XOR<Prisma.BookCacheUpdateWithoutListingInput, Prisma.BookCacheUncheckedUpdateWithoutListingInput>
+  create: Prisma.XOR<Prisma.BookCacheCreateWithoutListingInput, Prisma.BookCacheUncheckedCreateWithoutListingInput>
+}
+
+export type BookCacheUpdateWithWhereUniqueWithoutListingInput = {
+  where: Prisma.BookCacheWhereUniqueInput
+  data: Prisma.XOR<Prisma.BookCacheUpdateWithoutListingInput, Prisma.BookCacheUncheckedUpdateWithoutListingInput>
+}
+
+export type BookCacheUpdateManyWithWhereWithoutListingInput = {
+  where: Prisma.BookCacheScalarWhereInput
+  data: Prisma.XOR<Prisma.BookCacheUpdateManyMutationInput, Prisma.BookCacheUncheckedUpdateManyWithoutListingInput>
+}
+
+export type BookCacheScalarWhereInput = {
+  AND?: Prisma.BookCacheScalarWhereInput | Prisma.BookCacheScalarWhereInput[]
+  OR?: Prisma.BookCacheScalarWhereInput[]
+  NOT?: Prisma.BookCacheScalarWhereInput | Prisma.BookCacheScalarWhereInput[]
+  id?: Prisma.StringFilter<"BookCache"> | string
+  query?: Prisma.StringFilter<"BookCache"> | string
+  site?: Prisma.StringFilter<"BookCache"> | string
+  title?: Prisma.StringFilter<"BookCache"> | string
+  author?: Prisma.StringNullableFilter<"BookCache"> | string | null
+  publisher?: Prisma.StringNullableFilter<"BookCache"> | string | null
+  price?: Prisma.FloatFilter<"BookCache"> | number
+  oldPrice?: Prisma.FloatNullableFilter<"BookCache"> | number | null
+  discount?: Prisma.FloatNullableFilter<"BookCache"> | number | null
+  image?: Prisma.StringNullableFilter<"BookCache"> | string | null
+  link?: Prisma.StringFilter<"BookCache"> | string
+  expiresAt?: Prisma.DateTimeFilter<"BookCache"> | Date | string
+  createdAt?: Prisma.DateTimeFilter<"BookCache"> | Date | string
+  affiliateLink?: Prisma.StringNullableFilter<"BookCache"> | string | null
+  failedSites?: Prisma.StringNullableListFilter<"BookCache">
+  listingId?: Prisma.StringNullableFilter<"BookCache"> | string | null
+}
+
+export type BookCacheCreateManyListingInput = {
+  id?: string
+  query: string
+  site: string
+  title: string
+  author?: string | null
+  publisher?: string | null
+  price: number
+  oldPrice?: number | null
+  discount?: number | null
+  image?: string | null
+  link: string
+  expiresAt: Date | string
+  createdAt?: Date | string
+  affiliateLink?: string | null
+  failedSites?: Prisma.BookCacheCreatefailedSitesInput | string[]
+}
+
+export type BookCacheUpdateWithoutListingInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  query?: Prisma.StringFieldUpdateOperationsInput | string
+  site?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  author?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  publisher?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  price?: Prisma.FloatFieldUpdateOperationsInput | number
+  oldPrice?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  discount?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  link?: Prisma.StringFieldUpdateOperationsInput | string
+  expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  affiliateLink?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  failedSites?: Prisma.BookCacheUpdatefailedSitesInput | string[]
+}
+
+export type BookCacheUncheckedUpdateWithoutListingInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  query?: Prisma.StringFieldUpdateOperationsInput | string
+  site?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  author?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  publisher?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  price?: Prisma.FloatFieldUpdateOperationsInput | number
+  oldPrice?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  discount?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  link?: Prisma.StringFieldUpdateOperationsInput | string
+  expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  affiliateLink?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  failedSites?: Prisma.BookCacheUpdatefailedSitesInput | string[]
+}
+
+export type BookCacheUncheckedUpdateManyWithoutListingInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  query?: Prisma.StringFieldUpdateOperationsInput | string
+  site?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  author?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  publisher?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  price?: Prisma.FloatFieldUpdateOperationsInput | number
+  oldPrice?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  discount?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  link?: Prisma.StringFieldUpdateOperationsInput | string
+  expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  affiliateLink?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  failedSites?: Prisma.BookCacheUpdatefailedSitesInput | string[]
+}
+
 
 
 export type BookCacheSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -607,9 +861,12 @@ export type BookCacheSelect<ExtArgs extends runtime.Types.Extensions.InternalArg
   discount?: boolean
   image?: boolean
   link?: boolean
-  failedSites?: boolean
   expiresAt?: boolean
   createdAt?: boolean
+  affiliateLink?: boolean
+  failedSites?: boolean
+  listingId?: boolean
+  listing?: boolean | Prisma.BookCache$listingArgs<ExtArgs>
 }, ExtArgs["result"]["bookCache"]>
 
 export type BookCacheSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -624,9 +881,12 @@ export type BookCacheSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Ext
   discount?: boolean
   image?: boolean
   link?: boolean
-  failedSites?: boolean
   expiresAt?: boolean
   createdAt?: boolean
+  affiliateLink?: boolean
+  failedSites?: boolean
+  listingId?: boolean
+  listing?: boolean | Prisma.BookCache$listingArgs<ExtArgs>
 }, ExtArgs["result"]["bookCache"]>
 
 export type BookCacheSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -641,9 +901,12 @@ export type BookCacheSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Ext
   discount?: boolean
   image?: boolean
   link?: boolean
-  failedSites?: boolean
   expiresAt?: boolean
   createdAt?: boolean
+  affiliateLink?: boolean
+  failedSites?: boolean
+  listingId?: boolean
+  listing?: boolean | Prisma.BookCache$listingArgs<ExtArgs>
 }, ExtArgs["result"]["bookCache"]>
 
 export type BookCacheSelectScalar = {
@@ -658,16 +921,29 @@ export type BookCacheSelectScalar = {
   discount?: boolean
   image?: boolean
   link?: boolean
-  failedSites?: boolean
   expiresAt?: boolean
   createdAt?: boolean
+  affiliateLink?: boolean
+  failedSites?: boolean
+  listingId?: boolean
 }
 
-export type BookCacheOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "query" | "site" | "title" | "author" | "publisher" | "price" | "oldPrice" | "discount" | "image" | "link" | "failedSites" | "expiresAt" | "createdAt", ExtArgs["result"]["bookCache"]>
+export type BookCacheOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "query" | "site" | "title" | "author" | "publisher" | "price" | "oldPrice" | "discount" | "image" | "link" | "expiresAt" | "createdAt" | "affiliateLink" | "failedSites" | "listingId", ExtArgs["result"]["bookCache"]>
+export type BookCacheInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  listing?: boolean | Prisma.BookCache$listingArgs<ExtArgs>
+}
+export type BookCacheIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  listing?: boolean | Prisma.BookCache$listingArgs<ExtArgs>
+}
+export type BookCacheIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  listing?: boolean | Prisma.BookCache$listingArgs<ExtArgs>
+}
 
 export type $BookCachePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "BookCache"
-  objects: {}
+  objects: {
+    listing: Prisma.$ListingPayload<ExtArgs> | null
+  }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     query: string
@@ -680,9 +956,11 @@ export type $BookCachePayload<ExtArgs extends runtime.Types.Extensions.InternalA
     discount: number | null
     image: string | null
     link: string
-    failedSites: string[]
     expiresAt: Date
     createdAt: Date
+    affiliateLink: string | null
+    failedSites: string[]
+    listingId: string | null
   }, ExtArgs["result"]["bookCache"]>
   composites: {}
 }
@@ -1077,6 +1355,7 @@ readonly fields: BookCacheFieldRefs;
  */
 export interface Prisma__BookCacheClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  listing<T extends Prisma.BookCache$listingArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.BookCache$listingArgs<ExtArgs>>): Prisma.Prisma__ListingClient<runtime.Types.Result.GetResult<Prisma.$ListingPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1117,9 +1396,11 @@ export interface BookCacheFieldRefs {
   readonly discount: Prisma.FieldRef<"BookCache", 'Float'>
   readonly image: Prisma.FieldRef<"BookCache", 'String'>
   readonly link: Prisma.FieldRef<"BookCache", 'String'>
-  readonly failedSites: Prisma.FieldRef<"BookCache", 'String[]'>
   readonly expiresAt: Prisma.FieldRef<"BookCache", 'DateTime'>
   readonly createdAt: Prisma.FieldRef<"BookCache", 'DateTime'>
+  readonly affiliateLink: Prisma.FieldRef<"BookCache", 'String'>
+  readonly failedSites: Prisma.FieldRef<"BookCache", 'String[]'>
+  readonly listingId: Prisma.FieldRef<"BookCache", 'String'>
 }
     
 
@@ -1136,6 +1417,10 @@ export type BookCacheFindUniqueArgs<ExtArgs extends runtime.Types.Extensions.Int
    * Omit specific fields from the BookCache
    */
   omit?: Prisma.BookCacheOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.BookCacheInclude<ExtArgs> | null
   /**
    * Filter, which BookCache to fetch.
    */
@@ -1155,6 +1440,10 @@ export type BookCacheFindUniqueOrThrowArgs<ExtArgs extends runtime.Types.Extensi
    */
   omit?: Prisma.BookCacheOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.BookCacheInclude<ExtArgs> | null
+  /**
    * Filter, which BookCache to fetch.
    */
   where: Prisma.BookCacheWhereUniqueInput
@@ -1172,6 +1461,10 @@ export type BookCacheFindFirstArgs<ExtArgs extends runtime.Types.Extensions.Inte
    * Omit specific fields from the BookCache
    */
   omit?: Prisma.BookCacheOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.BookCacheInclude<ExtArgs> | null
   /**
    * Filter, which BookCache to fetch.
    */
@@ -1221,6 +1514,10 @@ export type BookCacheFindFirstOrThrowArgs<ExtArgs extends runtime.Types.Extensio
    */
   omit?: Prisma.BookCacheOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.BookCacheInclude<ExtArgs> | null
+  /**
    * Filter, which BookCache to fetch.
    */
   where?: Prisma.BookCacheWhereInput
@@ -1268,6 +1565,10 @@ export type BookCacheFindManyArgs<ExtArgs extends runtime.Types.Extensions.Inter
    * Omit specific fields from the BookCache
    */
   omit?: Prisma.BookCacheOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.BookCacheInclude<ExtArgs> | null
   /**
    * Filter, which BookCaches to fetch.
    */
@@ -1317,6 +1618,10 @@ export type BookCacheCreateArgs<ExtArgs extends runtime.Types.Extensions.Interna
    */
   omit?: Prisma.BookCacheOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.BookCacheInclude<ExtArgs> | null
+  /**
    * The data needed to create a BookCache.
    */
   data: Prisma.XOR<Prisma.BookCacheCreateInput, Prisma.BookCacheUncheckedCreateInput>
@@ -1350,6 +1655,10 @@ export type BookCacheCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Exten
    */
   data: Prisma.BookCacheCreateManyInput | Prisma.BookCacheCreateManyInput[]
   skipDuplicates?: boolean
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.BookCacheIncludeCreateManyAndReturn<ExtArgs> | null
 }
 
 /**
@@ -1364,6 +1673,10 @@ export type BookCacheUpdateArgs<ExtArgs extends runtime.Types.Extensions.Interna
    * Omit specific fields from the BookCache
    */
   omit?: Prisma.BookCacheOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.BookCacheInclude<ExtArgs> | null
   /**
    * The data needed to update a BookCache.
    */
@@ -1416,6 +1729,10 @@ export type BookCacheUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Exten
    * Limit how many BookCaches to update.
    */
   limit?: number
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.BookCacheIncludeUpdateManyAndReturn<ExtArgs> | null
 }
 
 /**
@@ -1430,6 +1747,10 @@ export type BookCacheUpsertArgs<ExtArgs extends runtime.Types.Extensions.Interna
    * Omit specific fields from the BookCache
    */
   omit?: Prisma.BookCacheOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.BookCacheInclude<ExtArgs> | null
   /**
    * The filter to search for the BookCache to update in case it exists.
    */
@@ -1457,6 +1778,10 @@ export type BookCacheDeleteArgs<ExtArgs extends runtime.Types.Extensions.Interna
    */
   omit?: Prisma.BookCacheOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.BookCacheInclude<ExtArgs> | null
+  /**
    * Filter which BookCache to delete.
    */
   where: Prisma.BookCacheWhereUniqueInput
@@ -1477,6 +1802,25 @@ export type BookCacheDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Int
 }
 
 /**
+ * BookCache.listing
+ */
+export type BookCache$listingArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Listing
+   */
+  select?: Prisma.ListingSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Listing
+   */
+  omit?: Prisma.ListingOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ListingInclude<ExtArgs> | null
+  where?: Prisma.ListingWhereInput
+}
+
+/**
  * BookCache without action
  */
 export type BookCacheDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1488,4 +1832,8 @@ export type BookCacheDefaultArgs<ExtArgs extends runtime.Types.Extensions.Intern
    * Omit specific fields from the BookCache
    */
   omit?: Prisma.BookCacheOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.BookCacheInclude<ExtArgs> | null
 }

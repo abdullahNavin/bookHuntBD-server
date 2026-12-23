@@ -63,6 +63,7 @@ import type { Scraper, BookResult } from "./base.scraper.js";
 import {
     USER_AGENT,
     MAX_RESULTS_PER_SCRAPER,
+    fetchWithNetworkRetry,
     parsePrice,
     calcDiscount,
     jitter,
@@ -71,14 +72,16 @@ import {
 export class BookShoperScraper implements Scraper {
     readonly site = "bookshoper";
 
-    async search(query: string): Promise<BookResult[]> {
-        await jitter();
+    async search(query: string, signal?: AbortSignal): Promise<BookResult[]> {
+        await jitter(200, 800, signal);
 
         const searchUrl = `https://bookshoper.com/book-search?q=${encodeURIComponent(query)}`;
 
-        const response = await fetch(searchUrl, {
+        const response = await fetchWithNetworkRetry(searchUrl, {
             headers: { "User-Agent": USER_AGENT },
+            signal,
         });
+        if (!response.ok) throw new Error(`[bookshoper] HTTP ${response.status}`);
 
         const html = await response.text();
         const $ = cheerio.load(html);
@@ -106,10 +109,11 @@ export class BookShoperScraper implements Scraper {
             const image =
                 $(el).find("img").attr("src") || undefined;
 
-            const link =
+            const rawLink =
                 $(el).find("a.a").attr("href") ||
                 $(el).find("a").first().attr("href") ||
                 "";
+            const link = rawLink ? new URL(rawLink, searchUrl).toString() : "";
 
             let price = 0;
             let oldPrice: number | undefined;

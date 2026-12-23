@@ -37,37 +37,40 @@ export type WishlistSumAggregateOutputType = {
 export type WishlistMinAggregateOutputType = {
   id: string | null
   userId: string | null
+  listingId: string | null
   title: string | null
-  author: string | null
   link: string | null
   image: string | null
   price: number | null
   site: string | null
   createdAt: Date | null
+  author: string | null
 }
 
 export type WishlistMaxAggregateOutputType = {
   id: string | null
   userId: string | null
+  listingId: string | null
   title: string | null
-  author: string | null
   link: string | null
   image: string | null
   price: number | null
   site: string | null
   createdAt: Date | null
+  author: string | null
 }
 
 export type WishlistCountAggregateOutputType = {
   id: number
   userId: number
+  listingId: number
   title: number
-  author: number
   link: number
   image: number
   price: number
   site: number
   createdAt: number
+  author: number
   _all: number
 }
 
@@ -83,37 +86,40 @@ export type WishlistSumAggregateInputType = {
 export type WishlistMinAggregateInputType = {
   id?: true
   userId?: true
+  listingId?: true
   title?: true
-  author?: true
   link?: true
   image?: true
   price?: true
   site?: true
   createdAt?: true
+  author?: true
 }
 
 export type WishlistMaxAggregateInputType = {
   id?: true
   userId?: true
+  listingId?: true
   title?: true
-  author?: true
   link?: true
   image?: true
   price?: true
   site?: true
   createdAt?: true
+  author?: true
 }
 
 export type WishlistCountAggregateInputType = {
   id?: true
   userId?: true
+  listingId?: true
   title?: true
-  author?: true
   link?: true
   image?: true
   price?: true
   site?: true
   createdAt?: true
+  author?: true
   _all?: true
 }
 
@@ -206,13 +212,14 @@ export type WishlistGroupByArgs<ExtArgs extends runtime.Types.Extensions.Interna
 export type WishlistGroupByOutputType = {
   id: string
   userId: string
+  listingId: string | null
   title: string
-  author: string | null
   link: string
   image: string | null
   price: number | null
   site: string | null
   createdAt: Date
+  author: string | null
   _count: WishlistCountAggregateOutputType | null
   _avg: WishlistAvgAggregateOutputType | null
   _sum: WishlistSumAggregateOutputType | null
@@ -241,27 +248,31 @@ export type WishlistWhereInput = {
   NOT?: Prisma.WishlistWhereInput | Prisma.WishlistWhereInput[]
   id?: Prisma.StringFilter<"Wishlist"> | string
   userId?: Prisma.StringFilter<"Wishlist"> | string
+  listingId?: Prisma.StringNullableFilter<"Wishlist"> | string | null
   title?: Prisma.StringFilter<"Wishlist"> | string
-  author?: Prisma.StringNullableFilter<"Wishlist"> | string | null
   link?: Prisma.StringFilter<"Wishlist"> | string
   image?: Prisma.StringNullableFilter<"Wishlist"> | string | null
   price?: Prisma.FloatNullableFilter<"Wishlist"> | number | null
   site?: Prisma.StringNullableFilter<"Wishlist"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Wishlist"> | Date | string
+  author?: Prisma.StringNullableFilter<"Wishlist"> | string | null
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
+  listing?: Prisma.XOR<Prisma.ListingNullableScalarRelationFilter, Prisma.ListingWhereInput> | null
 }
 
 export type WishlistOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
+  listingId?: Prisma.SortOrderInput | Prisma.SortOrder
   title?: Prisma.SortOrder
-  author?: Prisma.SortOrderInput | Prisma.SortOrder
   link?: Prisma.SortOrder
   image?: Prisma.SortOrderInput | Prisma.SortOrder
   price?: Prisma.SortOrderInput | Prisma.SortOrder
   site?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  author?: Prisma.SortOrderInput | Prisma.SortOrder
   user?: Prisma.UserOrderByWithRelationInput
+  listing?: Prisma.ListingOrderByWithRelationInput
 }
 
 export type WishlistWhereUniqueInput = Prisma.AtLeast<{
@@ -270,26 +281,29 @@ export type WishlistWhereUniqueInput = Prisma.AtLeast<{
   OR?: Prisma.WishlistWhereInput[]
   NOT?: Prisma.WishlistWhereInput | Prisma.WishlistWhereInput[]
   userId?: Prisma.StringFilter<"Wishlist"> | string
+  listingId?: Prisma.StringNullableFilter<"Wishlist"> | string | null
   title?: Prisma.StringFilter<"Wishlist"> | string
-  author?: Prisma.StringNullableFilter<"Wishlist"> | string | null
   link?: Prisma.StringFilter<"Wishlist"> | string
   image?: Prisma.StringNullableFilter<"Wishlist"> | string | null
   price?: Prisma.FloatNullableFilter<"Wishlist"> | number | null
   site?: Prisma.StringNullableFilter<"Wishlist"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Wishlist"> | Date | string
+  author?: Prisma.StringNullableFilter<"Wishlist"> | string | null
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
+  listing?: Prisma.XOR<Prisma.ListingNullableScalarRelationFilter, Prisma.ListingWhereInput> | null
 }, "id">
 
 export type WishlistOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
+  listingId?: Prisma.SortOrderInput | Prisma.SortOrder
   title?: Prisma.SortOrder
-  author?: Prisma.SortOrderInput | Prisma.SortOrder
   link?: Prisma.SortOrder
   image?: Prisma.SortOrderInput | Prisma.SortOrder
   price?: Prisma.SortOrderInput | Prisma.SortOrder
   site?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  author?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.WishlistCountOrderByAggregateInput
   _avg?: Prisma.WishlistAvgOrderByAggregateInput
   _max?: Prisma.WishlistMaxOrderByAggregateInput
@@ -303,96 +317,103 @@ export type WishlistScalarWhereWithAggregatesInput = {
   NOT?: Prisma.WishlistScalarWhereWithAggregatesInput | Prisma.WishlistScalarWhereWithAggregatesInput[]
   id?: Prisma.StringWithAggregatesFilter<"Wishlist"> | string
   userId?: Prisma.StringWithAggregatesFilter<"Wishlist"> | string
+  listingId?: Prisma.StringNullableWithAggregatesFilter<"Wishlist"> | string | null
   title?: Prisma.StringWithAggregatesFilter<"Wishlist"> | string
-  author?: Prisma.StringNullableWithAggregatesFilter<"Wishlist"> | string | null
   link?: Prisma.StringWithAggregatesFilter<"Wishlist"> | string
   image?: Prisma.StringNullableWithAggregatesFilter<"Wishlist"> | string | null
   price?: Prisma.FloatNullableWithAggregatesFilter<"Wishlist"> | number | null
   site?: Prisma.StringNullableWithAggregatesFilter<"Wishlist"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Wishlist"> | Date | string
+  author?: Prisma.StringNullableWithAggregatesFilter<"Wishlist"> | string | null
 }
 
 export type WishlistCreateInput = {
   id?: string
   title: string
-  author?: string | null
   link: string
   image?: string | null
   price?: number | null
   site?: string | null
   createdAt?: Date | string
-  user: Prisma.UserCreateNestedOneWithoutWishlistsInput
+  author?: string | null
+  user: Prisma.UserCreateNestedOneWithoutWishlistInput
+  listing?: Prisma.ListingCreateNestedOneWithoutWishlistItemsInput
 }
 
 export type WishlistUncheckedCreateInput = {
   id?: string
   userId: string
+  listingId?: string | null
   title: string
-  author?: string | null
   link: string
   image?: string | null
   price?: number | null
   site?: string | null
   createdAt?: Date | string
+  author?: string | null
 }
 
 export type WishlistUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
-  author?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   link?: Prisma.StringFieldUpdateOperationsInput | string
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   price?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   site?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  user?: Prisma.UserUpdateOneRequiredWithoutWishlistsNestedInput
+  author?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  user?: Prisma.UserUpdateOneRequiredWithoutWishlistNestedInput
+  listing?: Prisma.ListingUpdateOneWithoutWishlistItemsNestedInput
 }
 
 export type WishlistUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
+  listingId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   title?: Prisma.StringFieldUpdateOperationsInput | string
-  author?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   link?: Prisma.StringFieldUpdateOperationsInput | string
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   price?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   site?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  author?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type WishlistCreateManyInput = {
   id?: string
   userId: string
+  listingId?: string | null
   title: string
-  author?: string | null
   link: string
   image?: string | null
   price?: number | null
   site?: string | null
   createdAt?: Date | string
+  author?: string | null
 }
 
 export type WishlistUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
-  author?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   link?: Prisma.StringFieldUpdateOperationsInput | string
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   price?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   site?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  author?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type WishlistUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
+  listingId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   title?: Prisma.StringFieldUpdateOperationsInput | string
-  author?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   link?: Prisma.StringFieldUpdateOperationsInput | string
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   price?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   site?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  author?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type WishlistListRelationFilter = {
@@ -408,13 +429,14 @@ export type WishlistOrderByRelationAggregateInput = {
 export type WishlistCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
+  listingId?: Prisma.SortOrder
   title?: Prisma.SortOrder
-  author?: Prisma.SortOrder
   link?: Prisma.SortOrder
   image?: Prisma.SortOrder
   price?: Prisma.SortOrder
   site?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  author?: Prisma.SortOrder
 }
 
 export type WishlistAvgOrderByAggregateInput = {
@@ -424,29 +446,73 @@ export type WishlistAvgOrderByAggregateInput = {
 export type WishlistMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
+  listingId?: Prisma.SortOrder
   title?: Prisma.SortOrder
-  author?: Prisma.SortOrder
   link?: Prisma.SortOrder
   image?: Prisma.SortOrder
   price?: Prisma.SortOrder
   site?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  author?: Prisma.SortOrder
 }
 
 export type WishlistMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
+  listingId?: Prisma.SortOrder
   title?: Prisma.SortOrder
-  author?: Prisma.SortOrder
   link?: Prisma.SortOrder
   image?: Prisma.SortOrder
   price?: Prisma.SortOrder
   site?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  author?: Prisma.SortOrder
 }
 
 export type WishlistSumOrderByAggregateInput = {
   price?: Prisma.SortOrder
+}
+
+export type WishlistCreateNestedManyWithoutListingInput = {
+  create?: Prisma.XOR<Prisma.WishlistCreateWithoutListingInput, Prisma.WishlistUncheckedCreateWithoutListingInput> | Prisma.WishlistCreateWithoutListingInput[] | Prisma.WishlistUncheckedCreateWithoutListingInput[]
+  connectOrCreate?: Prisma.WishlistCreateOrConnectWithoutListingInput | Prisma.WishlistCreateOrConnectWithoutListingInput[]
+  createMany?: Prisma.WishlistCreateManyListingInputEnvelope
+  connect?: Prisma.WishlistWhereUniqueInput | Prisma.WishlistWhereUniqueInput[]
+}
+
+export type WishlistUncheckedCreateNestedManyWithoutListingInput = {
+  create?: Prisma.XOR<Prisma.WishlistCreateWithoutListingInput, Prisma.WishlistUncheckedCreateWithoutListingInput> | Prisma.WishlistCreateWithoutListingInput[] | Prisma.WishlistUncheckedCreateWithoutListingInput[]
+  connectOrCreate?: Prisma.WishlistCreateOrConnectWithoutListingInput | Prisma.WishlistCreateOrConnectWithoutListingInput[]
+  createMany?: Prisma.WishlistCreateManyListingInputEnvelope
+  connect?: Prisma.WishlistWhereUniqueInput | Prisma.WishlistWhereUniqueInput[]
+}
+
+export type WishlistUpdateManyWithoutListingNestedInput = {
+  create?: Prisma.XOR<Prisma.WishlistCreateWithoutListingInput, Prisma.WishlistUncheckedCreateWithoutListingInput> | Prisma.WishlistCreateWithoutListingInput[] | Prisma.WishlistUncheckedCreateWithoutListingInput[]
+  connectOrCreate?: Prisma.WishlistCreateOrConnectWithoutListingInput | Prisma.WishlistCreateOrConnectWithoutListingInput[]
+  upsert?: Prisma.WishlistUpsertWithWhereUniqueWithoutListingInput | Prisma.WishlistUpsertWithWhereUniqueWithoutListingInput[]
+  createMany?: Prisma.WishlistCreateManyListingInputEnvelope
+  set?: Prisma.WishlistWhereUniqueInput | Prisma.WishlistWhereUniqueInput[]
+  disconnect?: Prisma.WishlistWhereUniqueInput | Prisma.WishlistWhereUniqueInput[]
+  delete?: Prisma.WishlistWhereUniqueInput | Prisma.WishlistWhereUniqueInput[]
+  connect?: Prisma.WishlistWhereUniqueInput | Prisma.WishlistWhereUniqueInput[]
+  update?: Prisma.WishlistUpdateWithWhereUniqueWithoutListingInput | Prisma.WishlistUpdateWithWhereUniqueWithoutListingInput[]
+  updateMany?: Prisma.WishlistUpdateManyWithWhereWithoutListingInput | Prisma.WishlistUpdateManyWithWhereWithoutListingInput[]
+  deleteMany?: Prisma.WishlistScalarWhereInput | Prisma.WishlistScalarWhereInput[]
+}
+
+export type WishlistUncheckedUpdateManyWithoutListingNestedInput = {
+  create?: Prisma.XOR<Prisma.WishlistCreateWithoutListingInput, Prisma.WishlistUncheckedCreateWithoutListingInput> | Prisma.WishlistCreateWithoutListingInput[] | Prisma.WishlistUncheckedCreateWithoutListingInput[]
+  connectOrCreate?: Prisma.WishlistCreateOrConnectWithoutListingInput | Prisma.WishlistCreateOrConnectWithoutListingInput[]
+  upsert?: Prisma.WishlistUpsertWithWhereUniqueWithoutListingInput | Prisma.WishlistUpsertWithWhereUniqueWithoutListingInput[]
+  createMany?: Prisma.WishlistCreateManyListingInputEnvelope
+  set?: Prisma.WishlistWhereUniqueInput | Prisma.WishlistWhereUniqueInput[]
+  disconnect?: Prisma.WishlistWhereUniqueInput | Prisma.WishlistWhereUniqueInput[]
+  delete?: Prisma.WishlistWhereUniqueInput | Prisma.WishlistWhereUniqueInput[]
+  connect?: Prisma.WishlistWhereUniqueInput | Prisma.WishlistWhereUniqueInput[]
+  update?: Prisma.WishlistUpdateWithWhereUniqueWithoutListingInput | Prisma.WishlistUpdateWithWhereUniqueWithoutListingInput[]
+  updateMany?: Prisma.WishlistUpdateManyWithWhereWithoutListingInput | Prisma.WishlistUpdateManyWithWhereWithoutListingInput[]
+  deleteMany?: Prisma.WishlistScalarWhereInput | Prisma.WishlistScalarWhereInput[]
 }
 
 export type WishlistCreateNestedManyWithoutUserInput = {
@@ -491,26 +557,94 @@ export type WishlistUncheckedUpdateManyWithoutUserNestedInput = {
   deleteMany?: Prisma.WishlistScalarWhereInput | Prisma.WishlistScalarWhereInput[]
 }
 
-export type WishlistCreateWithoutUserInput = {
+export type WishlistCreateWithoutListingInput = {
   id?: string
   title: string
-  author?: string | null
   link: string
   image?: string | null
   price?: number | null
   site?: string | null
   createdAt?: Date | string
+  author?: string | null
+  user: Prisma.UserCreateNestedOneWithoutWishlistInput
+}
+
+export type WishlistUncheckedCreateWithoutListingInput = {
+  id?: string
+  userId: string
+  title: string
+  link: string
+  image?: string | null
+  price?: number | null
+  site?: string | null
+  createdAt?: Date | string
+  author?: string | null
+}
+
+export type WishlistCreateOrConnectWithoutListingInput = {
+  where: Prisma.WishlistWhereUniqueInput
+  create: Prisma.XOR<Prisma.WishlistCreateWithoutListingInput, Prisma.WishlistUncheckedCreateWithoutListingInput>
+}
+
+export type WishlistCreateManyListingInputEnvelope = {
+  data: Prisma.WishlistCreateManyListingInput | Prisma.WishlistCreateManyListingInput[]
+  skipDuplicates?: boolean
+}
+
+export type WishlistUpsertWithWhereUniqueWithoutListingInput = {
+  where: Prisma.WishlistWhereUniqueInput
+  update: Prisma.XOR<Prisma.WishlistUpdateWithoutListingInput, Prisma.WishlistUncheckedUpdateWithoutListingInput>
+  create: Prisma.XOR<Prisma.WishlistCreateWithoutListingInput, Prisma.WishlistUncheckedCreateWithoutListingInput>
+}
+
+export type WishlistUpdateWithWhereUniqueWithoutListingInput = {
+  where: Prisma.WishlistWhereUniqueInput
+  data: Prisma.XOR<Prisma.WishlistUpdateWithoutListingInput, Prisma.WishlistUncheckedUpdateWithoutListingInput>
+}
+
+export type WishlistUpdateManyWithWhereWithoutListingInput = {
+  where: Prisma.WishlistScalarWhereInput
+  data: Prisma.XOR<Prisma.WishlistUpdateManyMutationInput, Prisma.WishlistUncheckedUpdateManyWithoutListingInput>
+}
+
+export type WishlistScalarWhereInput = {
+  AND?: Prisma.WishlistScalarWhereInput | Prisma.WishlistScalarWhereInput[]
+  OR?: Prisma.WishlistScalarWhereInput[]
+  NOT?: Prisma.WishlistScalarWhereInput | Prisma.WishlistScalarWhereInput[]
+  id?: Prisma.StringFilter<"Wishlist"> | string
+  userId?: Prisma.StringFilter<"Wishlist"> | string
+  listingId?: Prisma.StringNullableFilter<"Wishlist"> | string | null
+  title?: Prisma.StringFilter<"Wishlist"> | string
+  link?: Prisma.StringFilter<"Wishlist"> | string
+  image?: Prisma.StringNullableFilter<"Wishlist"> | string | null
+  price?: Prisma.FloatNullableFilter<"Wishlist"> | number | null
+  site?: Prisma.StringNullableFilter<"Wishlist"> | string | null
+  createdAt?: Prisma.DateTimeFilter<"Wishlist"> | Date | string
+  author?: Prisma.StringNullableFilter<"Wishlist"> | string | null
+}
+
+export type WishlistCreateWithoutUserInput = {
+  id?: string
+  title: string
+  link: string
+  image?: string | null
+  price?: number | null
+  site?: string | null
+  createdAt?: Date | string
+  author?: string | null
+  listing?: Prisma.ListingCreateNestedOneWithoutWishlistItemsInput
 }
 
 export type WishlistUncheckedCreateWithoutUserInput = {
   id?: string
+  listingId?: string | null
   title: string
-  author?: string | null
   link: string
   image?: string | null
   price?: number | null
   site?: string | null
   createdAt?: Date | string
+  author?: string | null
 }
 
 export type WishlistCreateOrConnectWithoutUserInput = {
@@ -539,63 +673,100 @@ export type WishlistUpdateManyWithWhereWithoutUserInput = {
   data: Prisma.XOR<Prisma.WishlistUpdateManyMutationInput, Prisma.WishlistUncheckedUpdateManyWithoutUserInput>
 }
 
-export type WishlistScalarWhereInput = {
-  AND?: Prisma.WishlistScalarWhereInput | Prisma.WishlistScalarWhereInput[]
-  OR?: Prisma.WishlistScalarWhereInput[]
-  NOT?: Prisma.WishlistScalarWhereInput | Prisma.WishlistScalarWhereInput[]
-  id?: Prisma.StringFilter<"Wishlist"> | string
-  userId?: Prisma.StringFilter<"Wishlist"> | string
-  title?: Prisma.StringFilter<"Wishlist"> | string
-  author?: Prisma.StringNullableFilter<"Wishlist"> | string | null
-  link?: Prisma.StringFilter<"Wishlist"> | string
-  image?: Prisma.StringNullableFilter<"Wishlist"> | string | null
-  price?: Prisma.FloatNullableFilter<"Wishlist"> | number | null
-  site?: Prisma.StringNullableFilter<"Wishlist"> | string | null
-  createdAt?: Prisma.DateTimeFilter<"Wishlist"> | Date | string
-}
-
-export type WishlistCreateManyUserInput = {
+export type WishlistCreateManyListingInput = {
   id?: string
+  userId: string
   title: string
-  author?: string | null
   link: string
   image?: string | null
   price?: number | null
   site?: string | null
   createdAt?: Date | string
+  author?: string | null
+}
+
+export type WishlistUpdateWithoutListingInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  link?: Prisma.StringFieldUpdateOperationsInput | string
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  price?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  site?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  author?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  user?: Prisma.UserUpdateOneRequiredWithoutWishlistNestedInput
+}
+
+export type WishlistUncheckedUpdateWithoutListingInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  link?: Prisma.StringFieldUpdateOperationsInput | string
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  price?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  site?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  author?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+}
+
+export type WishlistUncheckedUpdateManyWithoutListingInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  link?: Prisma.StringFieldUpdateOperationsInput | string
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  price?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  site?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  author?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+}
+
+export type WishlistCreateManyUserInput = {
+  id?: string
+  listingId?: string | null
+  title: string
+  link: string
+  image?: string | null
+  price?: number | null
+  site?: string | null
+  createdAt?: Date | string
+  author?: string | null
 }
 
 export type WishlistUpdateWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
-  author?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   link?: Prisma.StringFieldUpdateOperationsInput | string
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   price?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   site?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  author?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  listing?: Prisma.ListingUpdateOneWithoutWishlistItemsNestedInput
 }
 
 export type WishlistUncheckedUpdateWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  listingId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   title?: Prisma.StringFieldUpdateOperationsInput | string
-  author?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   link?: Prisma.StringFieldUpdateOperationsInput | string
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   price?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   site?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  author?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type WishlistUncheckedUpdateManyWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  listingId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   title?: Prisma.StringFieldUpdateOperationsInput | string
-  author?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   link?: Prisma.StringFieldUpdateOperationsInput | string
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   price?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   site?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  author?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 
@@ -603,80 +774,92 @@ export type WishlistUncheckedUpdateManyWithoutUserInput = {
 export type WishlistSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   userId?: boolean
+  listingId?: boolean
   title?: boolean
-  author?: boolean
   link?: boolean
   image?: boolean
   price?: boolean
   site?: boolean
   createdAt?: boolean
+  author?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  listing?: boolean | Prisma.Wishlist$listingArgs<ExtArgs>
 }, ExtArgs["result"]["wishlist"]>
 
 export type WishlistSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   userId?: boolean
+  listingId?: boolean
   title?: boolean
-  author?: boolean
   link?: boolean
   image?: boolean
   price?: boolean
   site?: boolean
   createdAt?: boolean
+  author?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  listing?: boolean | Prisma.Wishlist$listingArgs<ExtArgs>
 }, ExtArgs["result"]["wishlist"]>
 
 export type WishlistSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   userId?: boolean
+  listingId?: boolean
   title?: boolean
-  author?: boolean
   link?: boolean
   image?: boolean
   price?: boolean
   site?: boolean
   createdAt?: boolean
+  author?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  listing?: boolean | Prisma.Wishlist$listingArgs<ExtArgs>
 }, ExtArgs["result"]["wishlist"]>
 
 export type WishlistSelectScalar = {
   id?: boolean
   userId?: boolean
+  listingId?: boolean
   title?: boolean
-  author?: boolean
   link?: boolean
   image?: boolean
   price?: boolean
   site?: boolean
   createdAt?: boolean
+  author?: boolean
 }
 
-export type WishlistOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "title" | "author" | "link" | "image" | "price" | "site" | "createdAt", ExtArgs["result"]["wishlist"]>
+export type WishlistOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "listingId" | "title" | "link" | "image" | "price" | "site" | "createdAt" | "author", ExtArgs["result"]["wishlist"]>
 export type WishlistInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  listing?: boolean | Prisma.Wishlist$listingArgs<ExtArgs>
 }
 export type WishlistIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  listing?: boolean | Prisma.Wishlist$listingArgs<ExtArgs>
 }
 export type WishlistIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  listing?: boolean | Prisma.Wishlist$listingArgs<ExtArgs>
 }
 
 export type $WishlistPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Wishlist"
   objects: {
     user: Prisma.$UserPayload<ExtArgs>
+    listing: Prisma.$ListingPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     userId: string
+    listingId: string | null
     title: string
-    author: string | null
     link: string
     image: string | null
     price: number | null
     site: string | null
     createdAt: Date
+    author: string | null
   }, ExtArgs["result"]["wishlist"]>
   composites: {}
 }
@@ -1072,6 +1255,7 @@ readonly fields: WishlistFieldRefs;
 export interface Prisma__WishlistClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   user<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  listing<T extends Prisma.Wishlist$listingArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Wishlist$listingArgs<ExtArgs>>): Prisma.Prisma__ListingClient<runtime.Types.Result.GetResult<Prisma.$ListingPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1103,13 +1287,14 @@ export interface Prisma__WishlistClient<T, Null = never, ExtArgs extends runtime
 export interface WishlistFieldRefs {
   readonly id: Prisma.FieldRef<"Wishlist", 'String'>
   readonly userId: Prisma.FieldRef<"Wishlist", 'String'>
+  readonly listingId: Prisma.FieldRef<"Wishlist", 'String'>
   readonly title: Prisma.FieldRef<"Wishlist", 'String'>
-  readonly author: Prisma.FieldRef<"Wishlist", 'String'>
   readonly link: Prisma.FieldRef<"Wishlist", 'String'>
   readonly image: Prisma.FieldRef<"Wishlist", 'String'>
   readonly price: Prisma.FieldRef<"Wishlist", 'Float'>
   readonly site: Prisma.FieldRef<"Wishlist", 'String'>
   readonly createdAt: Prisma.FieldRef<"Wishlist", 'DateTime'>
+  readonly author: Prisma.FieldRef<"Wishlist", 'String'>
 }
     
 
@@ -1508,6 +1693,25 @@ export type WishlistDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Inte
    * Limit how many Wishlists to delete.
    */
   limit?: number
+}
+
+/**
+ * Wishlist.listing
+ */
+export type Wishlist$listingArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Listing
+   */
+  select?: Prisma.ListingSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Listing
+   */
+  omit?: Prisma.ListingOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ListingInclude<ExtArgs> | null
+  where?: Prisma.ListingWhereInput
 }
 
 /**

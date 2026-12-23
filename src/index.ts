@@ -1,37 +1,42 @@
 import { config } from "./config.js";
 import { app } from "./app.js";
 import { prisma } from "./lib/prisma.js";
-import { scheduleJobs } from "./queues/queue.js";
-import { startAlertWorker } from "./queues/alert.worker.js";
-import { startCleanupWorker } from "./queues/cleanup.worker.js";
+import { logEvent } from "./lib/logger.js";
 
 async function main() {
     try {
         // Test database connection
         await prisma.$connect();
-        console.log("✅ PostgreSQL connected");
+        logEvent("info", "database.connected");
 
-        // Schedule repeatable BullMQ jobs
-        await scheduleJobs();
+        if (config.ENABLE_BACKGROUND_WORKERS) {
+            const [{ scheduleJobs }, { startAlertWorker }, { startCleanupWorker }] = await Promise.all([
+                import("./queues/queue.js"),
+                import("./queues/alert.worker.js"),
+                import("./queues/cleanup.worker.js"),
+            ]);
 
-        // Start workers
-        startAlertWorker();
-        startCleanupWorker();
+            await scheduleJobs();
+            startAlertWorker();
+            startCleanupWorker();
+            logEvent("info", "workers.started");
+        } else {
+            logEvent("info", "workers.disabled");
+        }
 
         // Start Express server
         app.listen(config.PORT, () => {
-            console.log(`\n🚀 BookHuntBD API running on http://localhost:${config.PORT}`);
-            console.log(`   Environment: ${config.NODE_ENV}`);
+            logEvent("info", "api.started", { port: config.PORT, environment: config.NODE_ENV });
         });
     } catch (error) {
-        console.error("❌ Failed to start server:", error);
+        logEvent("error", "api.start_failed", { errorType: error instanceof Error ? error.name : "UnknownError" });
         process.exit(1);
     }
 }
 
 // Graceful shutdown
 process.on("SIGINT", async () => {
-    console.log("\n🛑 Shutting down gracefully...");
+    logEvent("info", "api.shutdown_started");
     await prisma.$disconnect();
     process.exit(0);
 });

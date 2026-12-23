@@ -2,6 +2,7 @@ import type { Scraper, BookResult } from "./base.scraper.js";
 import {
     USER_AGENT,
     MAX_RESULTS_PER_SCRAPER,
+    fetchWithNetworkRetry,
     calcDiscount,
     jitter,
 } from "./base.scraper.js";
@@ -19,20 +20,22 @@ interface BoiBazarBook {
 export class BoiBazarScraper implements Scraper {
     readonly site = "boibazar";
 
-    async search(query: string): Promise<BookResult[]> {
-        await jitter();
+    async search(query: string, signal?: AbortSignal): Promise<BookResult[]> {
+        await jitter(200, 800, signal);
 
         const searchUrl = `https://m.boibazar.com/api/product/all-search/products/?term=${encodeURIComponent(query)}`;
-        const response = await fetch(searchUrl, {
+        const response = await fetchWithNetworkRetry(searchUrl, {
             headers: {
                 "User-Agent": USER_AGENT,
                 Accept: "application/json",
             },
+            signal,
         });
+        if (!response.ok) throw new Error(`[boibazar] HTTP ${response.status}`);
         const data = await response.json();
 
         if (!Array.isArray(data)) {
-            return [];
+            throw new Error("[boibazar] Invalid response shape");
         }
 
         return (data as BoiBazarBook[])

@@ -1,5 +1,6 @@
 import { Queue } from "bullmq";
 import { redis } from "../lib/redis.js";
+import { logEvent } from "../lib/logger.js";
 
 // ─── Alert Queue ────────────────────────────────────────────────────
 export const alertQueue = new Queue("alert-queue", {
@@ -48,5 +49,5 @@ export async function scheduleJobs() {
         { name: "cleanup-stale-cache" }
     );
 
-    console.log("✅ Repeatable jobs scheduled");
+    logEvent("info", "queues.schedulers_registered");
 }

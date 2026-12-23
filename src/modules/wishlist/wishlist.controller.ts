@@ -1,6 +1,9 @@
-import { Router } from "express";
+import { Router, type Router as ExpressRouter } from "express";
 import { requireAuth } from "../../middleware/auth.middleware.js";
 import { validate } from "../../middleware/validate.js";
+import { idParamsSchema } from "../../middleware/params.schema.js";
+import { logEvent } from "../../lib/logger.js";
+import { ListingReferenceError } from "../../lib/listing-reference.js";
 import { addWishlistSchema } from "./wishlist.schema.js";
 import {
     addToWishlist,
@@ -20,7 +23,11 @@ router.post(
             const item = await addToWishlist(req.user!.id, req.body);
             res.status(201).json(item);
         } catch (error) {
-            console.error("Add to wishlist error:", error);
+            if (error instanceof ListingReferenceError) {
+                res.status(400).json({ error: error.message });
+                return;
+            }
+            logEvent("error", "wishlist.create_failed", { requestId: req.requestId ?? null, errorType: error instanceof Error ? error.name : "UnknownError" });
             res.status(500).json({ error: "Failed to add to wishlist" });
         }
     }
@@ -32,13 +39,13 @@ router.get("/", requireAuth, async (req, res) => {
         const items = await getWishlist(req.user!.id);
         res.json(items);
     } catch (error) {
-        console.error("Get wishlist error:", error);
+        logEvent("error", "wishlist.list_failed", { requestId: req.requestId ?? null, errorType: error instanceof Error ? error.name : "UnknownError" });
         res.status(500).json({ error: "Failed to get wishlist" });
     }
 });
 
 // DELETE /wishlist/:id — remove an entry
-router.delete("/:id", requireAuth, async (req, res) => {
+router.delete("/:id", requireAuth, validate({ params: idParamsSchema }), async (req, res) => {
     try {
         const item = await removeFromWishlist(req.user!.id, req.params.id as string);
         if (!item) {
@@ -47,9 +54,9 @@ router.delete("/:id", requireAuth, async (req, res) => {
         }
         res.json({ message: "Removed from wishlist" });
     } catch (error) {
-        console.error("Remove from wishlist error:", error);
+        logEvent("error", "wishlist.delete_failed", { requestId: req.requestId ?? null, errorType: error instanceof Error ? error.name : "UnknownError" });
         res.status(500).json({ error: "Failed to remove from wishlist" });
     }
 });
 
-export const wishlistRouter = router;
+export const wishlistRouter: ExpressRouter = router;

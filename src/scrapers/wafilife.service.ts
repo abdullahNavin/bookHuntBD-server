@@ -3,6 +3,7 @@ import {
     USER_AGENT,
     MAX_RESULTS_PER_SCRAPER,
     calcDiscount,
+    fetchWithNetworkRetry,
     jitter,
 } from "./base.scraper.js";
 
@@ -33,8 +34,8 @@ const WAFILIFE_BID = "6ffa78b0-87fa-42ba-9980-1f38243cafdd";
 export class WafilifeScraper implements Scraper {
     readonly site = "wafilife";
 
-    async search(query: string): Promise<BookResult[]> {
-        await jitter();
+    async search(query: string, signal?: AbortSignal): Promise<BookResult[]> {
+        await jitter(200, 800, signal);
 
         const params = new URLSearchParams({
             keyword: query.trim(),
@@ -43,35 +44,31 @@ export class WafilifeScraper implements Scraper {
         });
         const searchUrl = `https://www.wafilife.com/api/search?${params.toString()}`;
 
-        const response = await fetch(searchUrl, {
+        const response = await fetchWithNetworkRetry(searchUrl, {
             method: "GET",
             headers: {
                 "User-Agent": USER_AGENT,
                 Accept: "application/json",
                 Referer: "https://www.wafilife.com/",
             },
+            signal,
         });
 
         if (!response.ok) {
-            console.error(
-                `[wafilife] HTTP ${response.status} for query "${query}"`
-            );
-            return [];
+            throw new Error(`[wafilife] HTTP ${response.status}`);
         }
 
         let data: WafilifeApiResponse;
         try {
             data = (await response.json()) as WafilifeApiResponse;
-        } catch {
-            console.error(`[wafilife] Invalid JSON response for query "${query}"`);
-            return [];
+        } catch (error) {
+            throw new Error(`[wafilife] Invalid JSON response: ${error instanceof Error ? error.message : "unknown error"}`);
         }
 
         const products = data.items;
 
-        if (!Array.isArray(products) || products.length === 0) {
-            return [];
-        }
+        if (!Array.isArray(products)) throw new Error("[wafilife] Invalid response shape");
+        if (products.length === 0) return [];
 
         return products.slice(0, MAX_RESULTS_PER_SCRAPER).map((book) => {
             const salePrice = book.sale_price?.[0] || book.price;
@@ -101,6 +98,7 @@ export class WafilifeScraper implements Scraper {
                 price,
                 oldPrice,
                 discount,
+                inStock: book.inStock ?? undefined,
                 image: imageUrl,
                 link,
                 site: this.site,

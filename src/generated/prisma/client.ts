@@ -31,8 +31,8 @@ export * from "./enums.js"
  * const prisma = new PrismaClient({
  *   adapter: new PrismaPg({ connectionString: process.env.DATABASE_URL })
  * })
- * // Fetch zero or more Users
- * const users = await prisma.user.findMany()
+ * // Fetch zero or more Accounts
+ * const accounts = await prisma.account.findMany()
  * ```
  * 
  * Read more in our [docs](https://pris.ly/d/client).
@@ -42,37 +42,97 @@ export type PrismaClient<LogOpts extends Prisma.LogLevel = never, OmitOpts exten
 export { Prisma }
 
 /**
- * Model User
- * 
- */
-export type User = Prisma.UserModel
-/**
- * Model Session
- * 
- */
-export type Session = Prisma.SessionModel
-/**
  * Model Account
  * 
  */
 export type Account = Prisma.AccountModel
 /**
- * Model Verification
+ * Model AuditLog
  * 
  */
-export type Verification = Prisma.VerificationModel
+export type AuditLog = Prisma.AuditLogModel
+/**
+ * Model Book
+ * 
+ */
+export type Book = Prisma.BookModel
 /**
  * Model BookCache
  * 
  */
 export type BookCache = Prisma.BookCacheModel
 /**
- * Model Wishlist
+ * Model ClickOut
  * 
  */
-export type Wishlist = Prisma.WishlistModel
+export type ClickOut = Prisma.ClickOutModel
+/**
+ * Model FeaturedItem
+ * 
+ */
+export type FeaturedItem = Prisma.FeaturedItemModel
+/**
+ * Model Listing
+ * 
+ */
+export type Listing = Prisma.ListingModel
+/**
+ * Model NewsletterSubscriber
+ * 
+ */
+export type NewsletterSubscriber = Prisma.NewsletterSubscriberModel
 /**
  * Model PriceAlert
  * 
  */
 export type PriceAlert = Prisma.PriceAlertModel
+/**
+ * Model NotificationOutbox
+ * 
+ */
+export type NotificationOutbox = Prisma.NotificationOutboxModel
+/**
+ * Model PriceSnapshot
+ * 
+ */
+export type PriceSnapshot = Prisma.PriceSnapshotModel
+/**
+ * Model ScraperRun
+ * 
+ */
+export type ScraperRun = Prisma.ScraperRunModel
+/**
+ * Model SearchLog
+ * 
+ */
+export type SearchLog = Prisma.SearchLogModel
+/**
+ * Model Session
+ * 
+ */
+export type Session = Prisma.SessionModel
+/**
+ * Model Setting
+ * 
+ */
+export type Setting = Prisma.SettingModel
+/**
+ * Model Store
+ * 
+ */
+export type Store = Prisma.StoreModel
+/**
+ * Model User
+ * 
+ */
+export type User = Prisma.UserModel
+/**
+ * Model Verification
+ * 
+ */
+export type Verification = Prisma.VerificationModel
+/**
+ * Model Wishlist
+ * 
+ */
+export type Wishlist = Prisma.WishlistModel

@@ -5,33 +5,31 @@ import {
     parsePrice,
     calcDiscount,
     jitter,
+    USER_AGENT,
+    fetchWithNetworkRetry,
 } from "./base.scraper.js";
-
-const ROKOMARI_UA =
-    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/125.0.0.0 Safari/537.36";
+import { hasMultiTermQueryMatch } from "./search-relevance.js";
 
 export class RokomariScraper implements Scraper {
     readonly site = "rokomari";
 
-    async search(query: string): Promise<BookResult[]> {
-        await jitter();
+    async search(query: string, signal?: AbortSignal): Promise<BookResult[]> {
+        await jitter(200, 800, signal);
 
         const searchUrl = `https://www.rokomari.com/search?term=${encodeURIComponent(query)}&search_type=ALL`;
 
-        const response = await fetch(searchUrl, {
+        const response = await fetchWithNetworkRetry(searchUrl, {
             headers: {
-                "User-Agent": ROKOMARI_UA,
+                "User-Agent": USER_AGENT,
                 Accept:
                     "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8",
                 "Accept-Language": "bn-BD,bn;q=0.9,en-US;q=0.8,en;q=0.7",
             },
+            signal,
         });
 
         if (!response.ok) {
-            console.error(
-                `[rokomari] HTTP ${response.status} for query "${query}"`
-            );
-            return [];
+            throw new Error(`[rokomari] HTTP ${response.status}`);
         }
 
         const html = await response.text();
@@ -101,6 +99,7 @@ export class RokomariScraper implements Scraper {
             });
         });
 
-        return books;
+        // Rokomari may include popular recommendations when its search has no matches.
+        return hasMultiTermQueryMatch(query, books) ? books : [];
     }
 }

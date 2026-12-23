@@ -3,6 +3,7 @@ import type { Scraper, BookResult } from "./base.scraper.js";
 import {
     USER_AGENT,
     MAX_RESULTS_PER_SCRAPER,
+    fetchWithNetworkRetry,
     parsePrice,
     calcDiscount,
     jitter,
@@ -11,14 +12,16 @@ import {
 export class ProthomaScraper implements Scraper {
     readonly site = "prothoma";
 
-    async search(query: string): Promise<BookResult[]> {
-        await jitter();
+    async search(query: string, signal?: AbortSignal): Promise<BookResult[]> {
+        await jitter(200, 800, signal);
 
         const searchUrl = `https://www.prothoma.com/shop?search=${encodeURIComponent(query)}`;
 
-        const response = await fetch(searchUrl, {
+        const response = await fetchWithNetworkRetry(searchUrl, {
             headers: { "User-Agent": USER_AGENT },
+            signal,
         });
+        if (!response.ok) throw new Error(`[prothoma] HTTP ${response.status}`);
 
         const html = await response.text();
         const $ = cheerio.load(html);

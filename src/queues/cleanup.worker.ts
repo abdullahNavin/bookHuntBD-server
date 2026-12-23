@@ -1,12 +1,13 @@
 import { Worker } from "bullmq";
 import { redis } from "../lib/redis.js";
 import { prisma } from "../lib/prisma.js";
+import { logEvent } from "../lib/logger.js";
 
 export function startCleanupWorker() {
     const worker = new Worker(
         "cleanup-queue",
         async () => {
-            console.log("🧹 Running stale cache cleanup...");
+            logEvent("info", "cleanup.started");
 
             const { count } = await prisma.bookCache.deleteMany({
                 where: {
@@ -14,7 +15,24 @@ export function startCleanupWorker() {
                 },
             });
 
-            console.log(`🧹 Removed ${count} expired cache entries.`);
+            logEvent("info", "cleanup.cache_removed", { count });
+
+            const clickOutCutoff = new Date(Date.now() - 90 * 24 * 60 * 60 * 1000);
+            try {
+                const { count: removedClickOuts } = await prisma.clickOut.deleteMany({
+                    where: { createdAt: { lt: clickOutCutoff } },
+                });
+                logEvent("info", "cleanup.clickouts_removed", { count: removedClickOuts });
+            } catch {
+                // Keep stale-cache cleanup useful while older installations roll out the analytics table.
+                logEvent("warn", "cleanup.clickout_retention_unavailable");
+            }
+
+            const scraperRunCutoff = new Date(Date.now() - 90 * 24 * 60 * 60 * 1000);
+            const { count: removedScraperRuns } = await prisma.scraperRun.deleteMany({
+                where: { createdAt: { lt: scraperRunCutoff } },
+            });
+            logEvent("info", "cleanup.scraper_runs_removed", { count: removedScraperRuns });
         },
         {
             connection: redis,
@@ -22,10 +40,10 @@ export function startCleanupWorker() {
         }
     );
 
-    worker.on("failed", (job, err) => {
-        console.error(`Cleanup job ${job?.id} failed:`, err.message);
+    worker.on("failed", (job) => {
+        logEvent("error", "cleanup.job_failed", { jobId: job?.id ?? null });
     });
 
-    console.log("✅ Cleanup worker started");
+    logEvent("info", "cleanup.worker_started");
     return worker;
 }

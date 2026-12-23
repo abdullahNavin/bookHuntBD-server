@@ -51,13 +51,25 @@ export const AnyNull = runtime.AnyNull
 
 
 export const ModelName = {
-  User: 'User',
-  Session: 'Session',
   Account: 'Account',
-  Verification: 'Verification',
+  AuditLog: 'AuditLog',
+  Book: 'Book',
   BookCache: 'BookCache',
-  Wishlist: 'Wishlist',
-  PriceAlert: 'PriceAlert'
+  ClickOut: 'ClickOut',
+  FeaturedItem: 'FeaturedItem',
+  Listing: 'Listing',
+  NewsletterSubscriber: 'NewsletterSubscriber',
+  PriceAlert: 'PriceAlert',
+  NotificationOutbox: 'NotificationOutbox',
+  PriceSnapshot: 'PriceSnapshot',
+  ScraperRun: 'ScraperRun',
+  SearchLog: 'SearchLog',
+  Session: 'Session',
+  Setting: 'Setting',
+  Store: 'Store',
+  User: 'User',
+  Verification: 'Verification',
+  Wishlist: 'Wishlist'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -74,33 +86,6 @@ export const TransactionIsolationLevel = runtime.makeStrictEnum({
 } as const)
 
 export type TransactionIsolationLevel = (typeof TransactionIsolationLevel)[keyof typeof TransactionIsolationLevel]
-
-
-export const UserScalarFieldEnum = {
-  id: 'id',
-  name: 'name',
-  email: 'email',
-  emailVerified: 'emailVerified',
-  image: 'image',
-  createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
-} as const
-
-export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
-
-
-export const SessionScalarFieldEnum = {
-  id: 'id',
-  expiresAt: 'expiresAt',
-  token: 'token',
-  createdAt: 'createdAt',
-  updatedAt: 'updatedAt',
-  ipAddress: 'ipAddress',
-  userAgent: 'userAgent',
-  userId: 'userId'
-} as const
-
-export type SessionScalarFieldEnum = (typeof SessionScalarFieldEnum)[keyof typeof SessionScalarFieldEnum]
 
 
 export const AccountScalarFieldEnum = {
@@ -122,16 +107,35 @@ export const AccountScalarFieldEnum = {
 export type AccountScalarFieldEnum = (typeof AccountScalarFieldEnum)[keyof typeof AccountScalarFieldEnum]
 
 
-export const VerificationScalarFieldEnum = {
+export const AuditLogScalarFieldEnum = {
   id: 'id',
-  identifier: 'identifier',
-  value: 'value',
-  expiresAt: 'expiresAt',
+  actorId: 'actorId',
+  action: 'action',
+  target: 'target',
+  summary: 'summary',
+  requestId: 'requestId',
+  createdAt: 'createdAt'
+} as const
+
+export type AuditLogScalarFieldEnum = (typeof AuditLogScalarFieldEnum)[keyof typeof AuditLogScalarFieldEnum]
+
+
+export const BookScalarFieldEnum = {
+  id: 'id',
+  isbn13: 'isbn13',
+  isbn10: 'isbn10',
+  title: 'title',
+  titleNorm: 'titleNorm',
+  author: 'author',
+  authorNorm: 'authorNorm',
+  publisher: 'publisher',
+  edition: 'edition',
+  format: 'format',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
 
-export type VerificationScalarFieldEnum = (typeof VerificationScalarFieldEnum)[keyof typeof VerificationScalarFieldEnum]
+export type BookScalarFieldEnum = (typeof BookScalarFieldEnum)[keyof typeof BookScalarFieldEnum]
 
 
 export const BookCacheScalarFieldEnum = {
@@ -146,42 +150,242 @@ export const BookCacheScalarFieldEnum = {
   discount: 'discount',
   image: 'image',
   link: 'link',
-  failedSites: 'failedSites',
   expiresAt: 'expiresAt',
-  createdAt: 'createdAt'
+  createdAt: 'createdAt',
+  affiliateLink: 'affiliateLink',
+  failedSites: 'failedSites',
+  listingId: 'listingId'
 } as const
 
 export type BookCacheScalarFieldEnum = (typeof BookCacheScalarFieldEnum)[keyof typeof BookCacheScalarFieldEnum]
 
 
-export const WishlistScalarFieldEnum = {
+export const ClickOutScalarFieldEnum = {
   id: 'id',
-  userId: 'userId',
-  title: 'title',
-  author: 'author',
-  link: 'link',
-  image: 'image',
-  price: 'price',
+  listingId: 'listingId',
   site: 'site',
+  userId: 'userId',
   createdAt: 'createdAt'
 } as const
 
-export type WishlistScalarFieldEnum = (typeof WishlistScalarFieldEnum)[keyof typeof WishlistScalarFieldEnum]
+export type ClickOutScalarFieldEnum = (typeof ClickOutScalarFieldEnum)[keyof typeof ClickOutScalarFieldEnum]
+
+
+export const FeaturedItemScalarFieldEnum = {
+  id: 'id',
+  kind: 'kind',
+  position: 'position',
+  payload: 'payload',
+  startsAt: 'startsAt',
+  endsAt: 'endsAt',
+  createdAt: 'createdAt'
+} as const
+
+export type FeaturedItemScalarFieldEnum = (typeof FeaturedItemScalarFieldEnum)[keyof typeof FeaturedItemScalarFieldEnum]
+
+
+export const ListingScalarFieldEnum = {
+  id: 'id',
+  bookId: 'bookId',
+  site: 'site',
+  url: 'url',
+  normalizedUrl: 'normalizedUrl',
+  externalId: 'externalId',
+  title: 'title',
+  author: 'author',
+  publisher: 'publisher',
+  isbn13: 'isbn13',
+  isbn10: 'isbn10',
+  edition: 'edition',
+  format: 'format',
+  image: 'image',
+  price: 'price',
+  previousPrice: 'previousPrice',
+  inStock: 'inStock',
+  lastSeenAt: 'lastSeenAt',
+  lastCheckedAt: 'lastCheckedAt',
+  createdAt: 'createdAt'
+} as const
+
+export type ListingScalarFieldEnum = (typeof ListingScalarFieldEnum)[keyof typeof ListingScalarFieldEnum]
+
+
+export const NewsletterSubscriberScalarFieldEnum = {
+  id: 'id',
+  email: 'email',
+  status: 'status',
+  token: 'token',
+  confirmedAt: 'confirmedAt',
+  createdAt: 'createdAt'
+} as const
+
+export type NewsletterSubscriberScalarFieldEnum = (typeof NewsletterSubscriberScalarFieldEnum)[keyof typeof NewsletterSubscriberScalarFieldEnum]
 
 
 export const PriceAlertScalarFieldEnum = {
   id: 'id',
   userId: 'userId',
+  listingId: 'listingId',
   title: 'title',
   targetPrice: 'targetPrice',
   link: 'link',
   site: 'site',
   notifiedAt: 'notifiedAt',
   isActive: 'isActive',
-  createdAt: 'createdAt'
+  createdAt: 'createdAt',
+  lastCheckedAt: 'lastCheckedAt',
+  lastKnownPrice: 'lastKnownPrice',
+  checkStatus: 'checkStatus',
+  lastError: 'lastError',
+  triggerGeneration: 'triggerGeneration',
+  notificationStatus: 'notificationStatus'
 } as const
 
 export type PriceAlertScalarFieldEnum = (typeof PriceAlertScalarFieldEnum)[keyof typeof PriceAlertScalarFieldEnum]
+
+
+export const NotificationOutboxScalarFieldEnum = {
+  id: 'id',
+  alertId: 'alertId',
+  generation: 'generation',
+  idempotencyKey: 'idempotencyKey',
+  recipient: 'recipient',
+  payload: 'payload',
+  status: 'status',
+  attempts: 'attempts',
+  firstAttemptAt: 'firstAttemptAt',
+  lastAttemptAt: 'lastAttemptAt',
+  nextAttemptAt: 'nextAttemptAt',
+  processingLeaseUntil: 'processingLeaseUntil',
+  sentAt: 'sentAt',
+  providerEmailId: 'providerEmailId',
+  lastError: 'lastError',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type NotificationOutboxScalarFieldEnum = (typeof NotificationOutboxScalarFieldEnum)[keyof typeof NotificationOutboxScalarFieldEnum]
+
+
+export const PriceSnapshotScalarFieldEnum = {
+  id: 'id',
+  listingId: 'listingId',
+  price: 'price',
+  seenAt: 'seenAt'
+} as const
+
+export type PriceSnapshotScalarFieldEnum = (typeof PriceSnapshotScalarFieldEnum)[keyof typeof PriceSnapshotScalarFieldEnum]
+
+
+export const ScraperRunScalarFieldEnum = {
+  id: 'id',
+  site: 'site',
+  ok: 'ok',
+  durationMs: 'durationMs',
+  resultCount: 'resultCount',
+  validResultCount: 'validResultCount',
+  errorType: 'errorType',
+  errorMessage: 'errorMessage',
+  query: 'query',
+  createdAt: 'createdAt'
+} as const
+
+export type ScraperRunScalarFieldEnum = (typeof ScraperRunScalarFieldEnum)[keyof typeof ScraperRunScalarFieldEnum]
+
+
+export const SearchLogScalarFieldEnum = {
+  id: 'id',
+  queryNorm: 'queryNorm',
+  resultCount: 'resultCount',
+  cached: 'cached',
+  sessionHash: 'sessionHash',
+  createdAt: 'createdAt'
+} as const
+
+export type SearchLogScalarFieldEnum = (typeof SearchLogScalarFieldEnum)[keyof typeof SearchLogScalarFieldEnum]
+
+
+export const SessionScalarFieldEnum = {
+  id: 'id',
+  expiresAt: 'expiresAt',
+  token: 'token',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  ipAddress: 'ipAddress',
+  userAgent: 'userAgent',
+  userId: 'userId'
+} as const
+
+export type SessionScalarFieldEnum = (typeof SessionScalarFieldEnum)[keyof typeof SessionScalarFieldEnum]
+
+
+export const SettingScalarFieldEnum = {
+  key: 'key',
+  value: 'value',
+  updatedAt: 'updatedAt'
+} as const
+
+export type SettingScalarFieldEnum = (typeof SettingScalarFieldEnum)[keyof typeof SettingScalarFieldEnum]
+
+
+export const StoreScalarFieldEnum = {
+  site: 'site',
+  label: 'label',
+  color: 'color',
+  enabled: 'enabled',
+  timeoutMs: 'timeoutMs',
+  priority: 'priority',
+  affiliateTemplate: 'affiliateTemplate',
+  updatedAt: 'updatedAt'
+} as const
+
+export type StoreScalarFieldEnum = (typeof StoreScalarFieldEnum)[keyof typeof StoreScalarFieldEnum]
+
+
+export const UserScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  email: 'email',
+  emailVerified: 'emailVerified',
+  image: 'image',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  role: 'role',
+  disabledAt: 'disabledAt',
+  lastActiveAt: 'lastActiveAt',
+  emailAlertsPaused: 'emailAlertsPaused',
+  emailPauseToken: 'emailPauseToken'
+} as const
+
+export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
+
+
+export const VerificationScalarFieldEnum = {
+  id: 'id',
+  identifier: 'identifier',
+  value: 'value',
+  expiresAt: 'expiresAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type VerificationScalarFieldEnum = (typeof VerificationScalarFieldEnum)[keyof typeof VerificationScalarFieldEnum]
+
+
+export const WishlistScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  listingId: 'listingId',
+  title: 'title',
+  link: 'link',
+  image: 'image',
+  price: 'price',
+  site: 'site',
+  createdAt: 'createdAt',
+  author: 'author'
+} as const
+
+export type WishlistScalarFieldEnum = (typeof WishlistScalarFieldEnum)[keyof typeof WishlistScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -190,6 +394,13 @@ export const SortOrder = {
 } as const
 
 export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder]
+
+
+export const JsonNullValueInput = {
+  JsonNull: JsonNull
+} as const
+
+export type JsonNullValueInput = (typeof JsonNullValueInput)[keyof typeof JsonNullValueInput]
 
 
 export const QueryMode = {
@@ -206,4 +417,13 @@ export const NullsOrder = {
 } as const
 
 export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
+
+
+export const JsonNullValueFilter = {
+  DbNull: DbNull,
+  JsonNull: JsonNull,
+  AnyNull: AnyNull
+} as const
+
+export type JsonNullValueFilter = (typeof JsonNullValueFilter)[keyof typeof JsonNullValueFilter]
 

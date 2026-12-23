@@ -5,6 +5,7 @@ import {
     MAX_RESULTS_PER_SCRAPER,
     parsePrice,
     calcDiscount,
+    fetchWithNetworkRetry,
     jitter,
     withTimeout,
 } from "./base.scraper.js";
@@ -12,13 +13,15 @@ import {
 export class HarekRokomScraper implements Scraper {
     readonly site = "harekrokom";
 
-    async search(query: string): Promise<BookResult[]> {
-        await jitter();
+    async search(query: string, signal?: AbortSignal): Promise<BookResult[]> {
+        await jitter(200, 800, signal);
 
         const searchUrl = `https://harekrokom.com/autosearch/product/${encodeURIComponent(query)}`;
-        const response = await fetch(searchUrl, {
+        const response = await fetchWithNetworkRetry(searchUrl, {
             headers: { "User-Agent": USER_AGENT },
+            signal,
         });
+        if (!response.ok) throw new Error(`[harekrokom] HTTP ${response.status}`);
         const html = await response.text();
         const $ = cheerio.load(html);
         const items: BookResult[] = [];
@@ -70,6 +73,7 @@ export class HarekRokomScraper implements Scraper {
 
             const res = await fetch(item.link, {
                 headers: { "User-Agent": USER_AGENT },
+                signal,
             });
             const productHtml = await res.text();
             const $$ = cheerio.load(productHtml);

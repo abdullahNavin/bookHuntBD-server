@@ -4,6 +4,7 @@ import {
     USER_AGENT,
     MAX_RESULTS_PER_SCRAPER,
     parsePrice,
+    fetchWithNetworkRetry,
     jitter,
     withTimeout,
 } from "./base.scraper.js";
@@ -26,13 +27,15 @@ interface EboigharProductJson {
 export class EboigharScraper implements Scraper {
     readonly site = "eboighar";
 
-    async search(query: string): Promise<BookResult[]> {
-        await jitter();
+    async search(query: string, signal?: AbortSignal): Promise<BookResult[]> {
+        await jitter(200, 800, signal);
 
         const searchUrl = `https://eboighar.com/ajx_search?term=${encodeURIComponent(query)}`;
-        const response = await fetch(searchUrl, {
+        const response = await fetchWithNetworkRetry(searchUrl, {
             headers: { "User-Agent": USER_AGENT },
+            signal,
         });
+        if (!response.ok) throw new Error(`[eboighar] HTTP ${response.status}`);
         const html = await response.text();
         const $ = cheerio.load(html);
         const items: Partial<BookResult>[] = [];
@@ -40,7 +43,8 @@ export class EboigharScraper implements Scraper {
         $("ul.s-result li a.clearfix").each((_, el) => {
             if (items.length >= MAX_RESULTS_PER_SCRAPER) return false;
 
-            const link = $(el).attr("href") || "";
+            const rawLink = $(el).attr("href") || "";
+            const link = rawLink ? new URL(rawLink, "https://eboighar.com").toString() : "";
             const image = $(el).find("img.s-img").attr("src") || undefined;
             const title = $(el).find(".s-title").text().trim();
             const authors = $(el).find(".bk-detail .s-author");
@@ -64,6 +68,7 @@ export class EboigharScraper implements Scraper {
 
             const res = await fetch(item.link, {
                 headers: { "User-Agent": USER_AGENT },
+                signal,
             });
             const productHtml = await res.text();
             const $$ = cheerio.load(productHtml);

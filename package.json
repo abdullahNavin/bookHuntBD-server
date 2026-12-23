@@ -10,7 +10,14 @@
     "start": "node dist/index.js",
     "db:generate": "prisma generate",
     "db:migrate": "prisma migrate dev",
-    "db:push": "prisma db push"
+    "db:push": "prisma db push",
+    "db:backfill-dry-run": "tsx scripts/backfill-cache-listings-dry-run.ts",
+    "db:audit-alert-duplicates": "tsx scripts/audit-alert-duplicates.ts",
+    "db:smoke-alert-idempotency": "tsx scripts/smoke-alert-idempotency.ts",
+    "admin:bootstrap": "tsx scripts/bootstrap-admin.ts",
+    "test:alert-policy": "tsx --test src/queues/alert-notification-policy.test.ts",
+    "test:scrapers": "tsx --test src/scrapers/*.test.ts",
+    "alert:retry-outbox": "tsx scripts/retry-alert-notification.ts"
   },
   "keywords": [],
   "author": "",
