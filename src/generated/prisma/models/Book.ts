@@ -239,6 +239,7 @@ export type BookWhereInput = {
   createdAt?: Prisma.DateTimeFilter<"Book"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Book"> | Date | string
   listings?: Prisma.ListingListRelationFilter
+  priceAlerts?: Prisma.PriceAlertListRelationFilter
 }
 
 export type BookOrderByWithRelationInput = {
@@ -255,6 +256,7 @@ export type BookOrderByWithRelationInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   listings?: Prisma.ListingOrderByRelationAggregateInput
+  priceAlerts?: Prisma.PriceAlertOrderByRelationAggregateInput
 }
 
 export type BookWhereUniqueInput = Prisma.AtLeast<{
@@ -274,6 +276,7 @@ export type BookWhereUniqueInput = Prisma.AtLeast<{
   createdAt?: Prisma.DateTimeFilter<"Book"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Book"> | Date | string
   listings?: Prisma.ListingListRelationFilter
+  priceAlerts?: Prisma.PriceAlertListRelationFilter
 }, "id" | "isbn13" | "isbn10">
 
 export type BookOrderByWithAggregationInput = {
@@ -326,6 +329,7 @@ export type BookCreateInput = {
   createdAt?: Date | string
   updatedAt: Date | string
   listings?: Prisma.ListingCreateNestedManyWithoutBookInput
+  priceAlerts?: Prisma.PriceAlertCreateNestedManyWithoutBookInput
 }
 
 export type BookUncheckedCreateInput = {
@@ -342,6 +346,7 @@ export type BookUncheckedCreateInput = {
   createdAt?: Date | string
   updatedAt: Date | string
   listings?: Prisma.ListingUncheckedCreateNestedManyWithoutBookInput
+  priceAlerts?: Prisma.PriceAlertUncheckedCreateNestedManyWithoutBookInput
 }
 
 export type BookUpdateInput = {
@@ -358,6 +363,7 @@ export type BookUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   listings?: Prisma.ListingUpdateManyWithoutBookNestedInput
+  priceAlerts?: Prisma.PriceAlertUpdateManyWithoutBookNestedInput
 }
 
 export type BookUncheckedUpdateInput = {
@@ -374,6 +380,7 @@ export type BookUncheckedUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   listings?: Prisma.ListingUncheckedUpdateManyWithoutBookNestedInput
+  priceAlerts?: Prisma.PriceAlertUncheckedUpdateManyWithoutBookNestedInput
 }
 
 export type BookCreateManyInput = {
@@ -487,6 +494,22 @@ export type BookUpdateOneWithoutListingsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.BookUpdateToOneWithWhereWithoutListingsInput, Prisma.BookUpdateWithoutListingsInput>, Prisma.BookUncheckedUpdateWithoutListingsInput>
 }
 
+export type BookCreateNestedOneWithoutPriceAlertsInput = {
+  create?: Prisma.XOR<Prisma.BookCreateWithoutPriceAlertsInput, Prisma.BookUncheckedCreateWithoutPriceAlertsInput>
+  connectOrCreate?: Prisma.BookCreateOrConnectWithoutPriceAlertsInput
+  connect?: Prisma.BookWhereUniqueInput
+}
+
+export type BookUpdateOneWithoutPriceAlertsNestedInput = {
+  create?: Prisma.XOR<Prisma.BookCreateWithoutPriceAlertsInput, Prisma.BookUncheckedCreateWithoutPriceAlertsInput>
+  connectOrCreate?: Prisma.BookCreateOrConnectWithoutPriceAlertsInput
+  upsert?: Prisma.BookUpsertWithoutPriceAlertsInput
+  disconnect?: Prisma.BookWhereInput | boolean
+  delete?: Prisma.BookWhereInput | boolean
+  connect?: Prisma.BookWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.BookUpdateToOneWithWhereWithoutPriceAlertsInput, Prisma.BookUpdateWithoutPriceAlertsInput>, Prisma.BookUncheckedUpdateWithoutPriceAlertsInput>
+}
+
 export type BookCreateWithoutListingsInput = {
   id?: string
   isbn13?: string | null
@@ -500,6 +523,7 @@ export type BookCreateWithoutListingsInput = {
   format?: string | null
   createdAt?: Date | string
   updatedAt: Date | string
+  priceAlerts?: Prisma.PriceAlertCreateNestedManyWithoutBookInput
 }
 
 export type BookUncheckedCreateWithoutListingsInput = {
@@ -515,6 +539,7 @@ export type BookUncheckedCreateWithoutListingsInput = {
   format?: string | null
   createdAt?: Date | string
   updatedAt: Date | string
+  priceAlerts?: Prisma.PriceAlertUncheckedCreateNestedManyWithoutBookInput
 }
 
 export type BookCreateOrConnectWithoutListingsInput = {
@@ -546,6 +571,7 @@ export type BookUpdateWithoutListingsInput = {
   format?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  priceAlerts?: Prisma.PriceAlertUpdateManyWithoutBookNestedInput
 }
 
 export type BookUncheckedUpdateWithoutListingsInput = {
@@ -561,6 +587,87 @@ export type BookUncheckedUpdateWithoutListingsInput = {
   format?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  priceAlerts?: Prisma.PriceAlertUncheckedUpdateManyWithoutBookNestedInput
+}
+
+export type BookCreateWithoutPriceAlertsInput = {
+  id?: string
+  isbn13?: string | null
+  isbn10?: string | null
+  title: string
+  titleNorm: string
+  author?: string | null
+  authorNorm?: string | null
+  publisher?: string | null
+  edition?: string | null
+  format?: string | null
+  createdAt?: Date | string
+  updatedAt: Date | string
+  listings?: Prisma.ListingCreateNestedManyWithoutBookInput
+}
+
+export type BookUncheckedCreateWithoutPriceAlertsInput = {
+  id?: string
+  isbn13?: string | null
+  isbn10?: string | null
+  title: string
+  titleNorm: string
+  author?: string | null
+  authorNorm?: string | null
+  publisher?: string | null
+  edition?: string | null
+  format?: string | null
+  createdAt?: Date | string
+  updatedAt: Date | string
+  listings?: Prisma.ListingUncheckedCreateNestedManyWithoutBookInput
+}
+
+export type BookCreateOrConnectWithoutPriceAlertsInput = {
+  where: Prisma.BookWhereUniqueInput
+  create: Prisma.XOR<Prisma.BookCreateWithoutPriceAlertsInput, Prisma.BookUncheckedCreateWithoutPriceAlertsInput>
+}
+
+export type BookUpsertWithoutPriceAlertsInput = {
+  update: Prisma.XOR<Prisma.BookUpdateWithoutPriceAlertsInput, Prisma.BookUncheckedUpdateWithoutPriceAlertsInput>
+  create: Prisma.XOR<Prisma.BookCreateWithoutPriceAlertsInput, Prisma.BookUncheckedCreateWithoutPriceAlertsInput>
+  where?: Prisma.BookWhereInput
+}
+
+export type BookUpdateToOneWithWhereWithoutPriceAlertsInput = {
+  where?: Prisma.BookWhereInput
+  data: Prisma.XOR<Prisma.BookUpdateWithoutPriceAlertsInput, Prisma.BookUncheckedUpdateWithoutPriceAlertsInput>
+}
+
+export type BookUpdateWithoutPriceAlertsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  isbn13?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isbn10?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  titleNorm?: Prisma.StringFieldUpdateOperationsInput | string
+  author?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  authorNorm?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  publisher?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  edition?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  format?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  listings?: Prisma.ListingUpdateManyWithoutBookNestedInput
+}
+
+export type BookUncheckedUpdateWithoutPriceAlertsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  isbn13?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isbn10?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  titleNorm?: Prisma.StringFieldUpdateOperationsInput | string
+  author?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  authorNorm?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  publisher?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  edition?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  format?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  listings?: Prisma.ListingUncheckedUpdateManyWithoutBookNestedInput
 }
 
 
@@ -570,10 +677,12 @@ export type BookUncheckedUpdateWithoutListingsInput = {
 
 export type BookCountOutputType = {
   listings: number
+  priceAlerts: number
 }
 
 export type BookCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   listings?: boolean | BookCountOutputTypeCountListingsArgs
+  priceAlerts?: boolean | BookCountOutputTypeCountPriceAlertsArgs
 }
 
 /**
@@ -593,6 +702,13 @@ export type BookCountOutputTypeCountListingsArgs<ExtArgs extends runtime.Types.E
   where?: Prisma.ListingWhereInput
 }
 
+/**
+ * BookCountOutputType without action
+ */
+export type BookCountOutputTypeCountPriceAlertsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PriceAlertWhereInput
+}
+
 
 export type BookSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -608,6 +724,7 @@ export type BookSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   createdAt?: boolean
   updatedAt?: boolean
   listings?: boolean | Prisma.Book$listingsArgs<ExtArgs>
+  priceAlerts?: boolean | Prisma.Book$priceAlertsArgs<ExtArgs>
   _count?: boolean | Prisma.BookCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["book"]>
 
@@ -659,6 +776,7 @@ export type BookSelectScalar = {
 export type BookOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "isbn13" | "isbn10" | "title" | "titleNorm" | "author" | "authorNorm" | "publisher" | "edition" | "format" | "createdAt" | "updatedAt", ExtArgs["result"]["book"]>
 export type BookInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   listings?: boolean | Prisma.Book$listingsArgs<ExtArgs>
+  priceAlerts?: boolean | Prisma.Book$priceAlertsArgs<ExtArgs>
   _count?: boolean | Prisma.BookCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type BookIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -668,6 +786,7 @@ export type $BookPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   name: "Book"
   objects: {
     listings: Prisma.$ListingPayload<ExtArgs>[]
+    priceAlerts: Prisma.$PriceAlertPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1077,6 +1196,7 @@ readonly fields: BookFieldRefs;
 export interface Prisma__BookClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   listings<T extends Prisma.Book$listingsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Book$listingsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ListingPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  priceAlerts<T extends Prisma.Book$priceAlertsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Book$priceAlertsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PriceAlertPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1532,6 +1652,30 @@ export type Book$listingsArgs<ExtArgs extends runtime.Types.Extensions.InternalA
   take?: number
   skip?: number
   distinct?: Prisma.ListingScalarFieldEnum | Prisma.ListingScalarFieldEnum[]
+}
+
+/**
+ * Book.priceAlerts
+ */
+export type Book$priceAlertsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PriceAlert
+   */
+  select?: Prisma.PriceAlertSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PriceAlert
+   */
+  omit?: Prisma.PriceAlertOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PriceAlertInclude<ExtArgs> | null
+  where?: Prisma.PriceAlertWhereInput
+  orderBy?: Prisma.PriceAlertOrderByWithRelationInput | Prisma.PriceAlertOrderByWithRelationInput[]
+  cursor?: Prisma.PriceAlertWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PriceAlertScalarFieldEnum | Prisma.PriceAlertScalarFieldEnum[]
 }
 
 /**

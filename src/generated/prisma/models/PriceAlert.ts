@@ -27,13 +27,13 @@ export type AggregatePriceAlert = {
 }
 
 export type PriceAlertAvgAggregateOutputType = {
-  targetPrice: number | null
+  targetPrice: runtime.Decimal | null
   lastKnownPrice: runtime.Decimal | null
   triggerGeneration: number | null
 }
 
 export type PriceAlertSumAggregateOutputType = {
-  targetPrice: number | null
+  targetPrice: runtime.Decimal | null
   lastKnownPrice: runtime.Decimal | null
   triggerGeneration: number | null
 }
@@ -41,9 +41,14 @@ export type PriceAlertSumAggregateOutputType = {
 export type PriceAlertMinAggregateOutputType = {
   id: string | null
   userId: string | null
+  bookId: string | null
+  bookKey: string | null
   listingId: string | null
   title: string | null
-  targetPrice: number | null
+  author: string | null
+  titleNorm: string | null
+  authorNorm: string | null
+  targetPrice: runtime.Decimal | null
   link: string | null
   site: string | null
   notifiedAt: Date | null
@@ -60,9 +65,14 @@ export type PriceAlertMinAggregateOutputType = {
 export type PriceAlertMaxAggregateOutputType = {
   id: string | null
   userId: string | null
+  bookId: string | null
+  bookKey: string | null
   listingId: string | null
   title: string | null
-  targetPrice: number | null
+  author: string | null
+  titleNorm: string | null
+  authorNorm: string | null
+  targetPrice: runtime.Decimal | null
   link: string | null
   site: string | null
   notifiedAt: Date | null
@@ -79,8 +89,13 @@ export type PriceAlertMaxAggregateOutputType = {
 export type PriceAlertCountAggregateOutputType = {
   id: number
   userId: number
+  bookId: number
+  bookKey: number
   listingId: number
   title: number
+  author: number
+  titleNorm: number
+  authorNorm: number
   targetPrice: number
   link: number
   site: number
@@ -112,8 +127,13 @@ export type PriceAlertSumAggregateInputType = {
 export type PriceAlertMinAggregateInputType = {
   id?: true
   userId?: true
+  bookId?: true
+  bookKey?: true
   listingId?: true
   title?: true
+  author?: true
+  titleNorm?: true
+  authorNorm?: true
   targetPrice?: true
   link?: true
   site?: true
@@ -131,8 +151,13 @@ export type PriceAlertMinAggregateInputType = {
 export type PriceAlertMaxAggregateInputType = {
   id?: true
   userId?: true
+  bookId?: true
+  bookKey?: true
   listingId?: true
   title?: true
+  author?: true
+  titleNorm?: true
+  authorNorm?: true
   targetPrice?: true
   link?: true
   site?: true
@@ -150,8 +175,13 @@ export type PriceAlertMaxAggregateInputType = {
 export type PriceAlertCountAggregateInputType = {
   id?: true
   userId?: true
+  bookId?: true
+  bookKey?: true
   listingId?: true
   title?: true
+  author?: true
+  titleNorm?: true
+  authorNorm?: true
   targetPrice?: true
   link?: true
   site?: true
@@ -256,11 +286,16 @@ export type PriceAlertGroupByArgs<ExtArgs extends runtime.Types.Extensions.Inter
 export type PriceAlertGroupByOutputType = {
   id: string
   userId: string
+  bookId: string | null
+  bookKey: string
   listingId: string | null
   title: string
-  targetPrice: number
-  link: string
-  site: string
+  author: string | null
+  titleNorm: string
+  authorNorm: string | null
+  targetPrice: runtime.Decimal
+  link: string | null
+  site: string | null
   notifiedAt: Date | null
   isActive: boolean
   createdAt: Date
@@ -298,11 +333,16 @@ export type PriceAlertWhereInput = {
   NOT?: Prisma.PriceAlertWhereInput | Prisma.PriceAlertWhereInput[]
   id?: Prisma.StringFilter<"PriceAlert"> | string
   userId?: Prisma.StringFilter<"PriceAlert"> | string
+  bookId?: Prisma.StringNullableFilter<"PriceAlert"> | string | null
+  bookKey?: Prisma.StringFilter<"PriceAlert"> | string
   listingId?: Prisma.StringNullableFilter<"PriceAlert"> | string | null
   title?: Prisma.StringFilter<"PriceAlert"> | string
-  targetPrice?: Prisma.FloatFilter<"PriceAlert"> | number
-  link?: Prisma.StringFilter<"PriceAlert"> | string
-  site?: Prisma.StringFilter<"PriceAlert"> | string
+  author?: Prisma.StringNullableFilter<"PriceAlert"> | string | null
+  titleNorm?: Prisma.StringFilter<"PriceAlert"> | string
+  authorNorm?: Prisma.StringNullableFilter<"PriceAlert"> | string | null
+  targetPrice?: Prisma.DecimalFilter<"PriceAlert"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  link?: Prisma.StringNullableFilter<"PriceAlert"> | string | null
+  site?: Prisma.StringNullableFilter<"PriceAlert"> | string | null
   notifiedAt?: Prisma.DateTimeNullableFilter<"PriceAlert"> | Date | string | null
   isActive?: Prisma.BoolFilter<"PriceAlert"> | boolean
   createdAt?: Prisma.DateTimeFilter<"PriceAlert"> | Date | string
@@ -313,6 +353,7 @@ export type PriceAlertWhereInput = {
   triggerGeneration?: Prisma.IntFilter<"PriceAlert"> | number
   notificationStatus?: Prisma.StringFilter<"PriceAlert"> | string
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
+  book?: Prisma.XOR<Prisma.BookNullableScalarRelationFilter, Prisma.BookWhereInput> | null
   listing?: Prisma.XOR<Prisma.ListingNullableScalarRelationFilter, Prisma.ListingWhereInput> | null
   notifications?: Prisma.NotificationOutboxListRelationFilter
 }
@@ -320,11 +361,16 @@ export type PriceAlertWhereInput = {
 export type PriceAlertOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
+  bookId?: Prisma.SortOrderInput | Prisma.SortOrder
+  bookKey?: Prisma.SortOrder
   listingId?: Prisma.SortOrderInput | Prisma.SortOrder
   title?: Prisma.SortOrder
+  author?: Prisma.SortOrderInput | Prisma.SortOrder
+  titleNorm?: Prisma.SortOrder
+  authorNorm?: Prisma.SortOrderInput | Prisma.SortOrder
   targetPrice?: Prisma.SortOrder
-  link?: Prisma.SortOrder
-  site?: Prisma.SortOrder
+  link?: Prisma.SortOrderInput | Prisma.SortOrder
+  site?: Prisma.SortOrderInput | Prisma.SortOrder
   notifiedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   isActive?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -335,23 +381,28 @@ export type PriceAlertOrderByWithRelationInput = {
   triggerGeneration?: Prisma.SortOrder
   notificationStatus?: Prisma.SortOrder
   user?: Prisma.UserOrderByWithRelationInput
+  book?: Prisma.BookOrderByWithRelationInput
   listing?: Prisma.ListingOrderByWithRelationInput
   notifications?: Prisma.NotificationOutboxOrderByRelationAggregateInput
 }
 
 export type PriceAlertWhereUniqueInput = Prisma.AtLeast<{
   id?: string
-  userId_site_link?: Prisma.PriceAlertUserIdSiteLinkCompoundUniqueInput
-  userId_site_listingId?: Prisma.PriceAlertUserIdSiteListingIdCompoundUniqueInput
+  userId_bookKey?: Prisma.PriceAlertUserIdBookKeyCompoundUniqueInput
   AND?: Prisma.PriceAlertWhereInput | Prisma.PriceAlertWhereInput[]
   OR?: Prisma.PriceAlertWhereInput[]
   NOT?: Prisma.PriceAlertWhereInput | Prisma.PriceAlertWhereInput[]
   userId?: Prisma.StringFilter<"PriceAlert"> | string
+  bookId?: Prisma.StringNullableFilter<"PriceAlert"> | string | null
+  bookKey?: Prisma.StringFilter<"PriceAlert"> | string
   listingId?: Prisma.StringNullableFilter<"PriceAlert"> | string | null
   title?: Prisma.StringFilter<"PriceAlert"> | string
-  targetPrice?: Prisma.FloatFilter<"PriceAlert"> | number
-  link?: Prisma.StringFilter<"PriceAlert"> | string
-  site?: Prisma.StringFilter<"PriceAlert"> | string
+  author?: Prisma.StringNullableFilter<"PriceAlert"> | string | null
+  titleNorm?: Prisma.StringFilter<"PriceAlert"> | string
+  authorNorm?: Prisma.StringNullableFilter<"PriceAlert"> | string | null
+  targetPrice?: Prisma.DecimalFilter<"PriceAlert"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  link?: Prisma.StringNullableFilter<"PriceAlert"> | string | null
+  site?: Prisma.StringNullableFilter<"PriceAlert"> | string | null
   notifiedAt?: Prisma.DateTimeNullableFilter<"PriceAlert"> | Date | string | null
   isActive?: Prisma.BoolFilter<"PriceAlert"> | boolean
   createdAt?: Prisma.DateTimeFilter<"PriceAlert"> | Date | string
@@ -362,18 +413,24 @@ export type PriceAlertWhereUniqueInput = Prisma.AtLeast<{
   triggerGeneration?: Prisma.IntFilter<"PriceAlert"> | number
   notificationStatus?: Prisma.StringFilter<"PriceAlert"> | string
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
+  book?: Prisma.XOR<Prisma.BookNullableScalarRelationFilter, Prisma.BookWhereInput> | null
   listing?: Prisma.XOR<Prisma.ListingNullableScalarRelationFilter, Prisma.ListingWhereInput> | null
   notifications?: Prisma.NotificationOutboxListRelationFilter
-}, "id" | "userId_site_link" | "userId_site_listingId">
+}, "id" | "userId_bookKey">
 
 export type PriceAlertOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
+  bookId?: Prisma.SortOrderInput | Prisma.SortOrder
+  bookKey?: Prisma.SortOrder
   listingId?: Prisma.SortOrderInput | Prisma.SortOrder
   title?: Prisma.SortOrder
+  author?: Prisma.SortOrderInput | Prisma.SortOrder
+  titleNorm?: Prisma.SortOrder
+  authorNorm?: Prisma.SortOrderInput | Prisma.SortOrder
   targetPrice?: Prisma.SortOrder
-  link?: Prisma.SortOrder
-  site?: Prisma.SortOrder
+  link?: Prisma.SortOrderInput | Prisma.SortOrder
+  site?: Prisma.SortOrderInput | Prisma.SortOrder
   notifiedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   isActive?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -396,11 +453,16 @@ export type PriceAlertScalarWhereWithAggregatesInput = {
   NOT?: Prisma.PriceAlertScalarWhereWithAggregatesInput | Prisma.PriceAlertScalarWhereWithAggregatesInput[]
   id?: Prisma.StringWithAggregatesFilter<"PriceAlert"> | string
   userId?: Prisma.StringWithAggregatesFilter<"PriceAlert"> | string
+  bookId?: Prisma.StringNullableWithAggregatesFilter<"PriceAlert"> | string | null
+  bookKey?: Prisma.StringWithAggregatesFilter<"PriceAlert"> | string
   listingId?: Prisma.StringNullableWithAggregatesFilter<"PriceAlert"> | string | null
   title?: Prisma.StringWithAggregatesFilter<"PriceAlert"> | string
-  targetPrice?: Prisma.FloatWithAggregatesFilter<"PriceAlert"> | number
-  link?: Prisma.StringWithAggregatesFilter<"PriceAlert"> | string
-  site?: Prisma.StringWithAggregatesFilter<"PriceAlert"> | string
+  author?: Prisma.StringNullableWithAggregatesFilter<"PriceAlert"> | string | null
+  titleNorm?: Prisma.StringWithAggregatesFilter<"PriceAlert"> | string
+  authorNorm?: Prisma.StringNullableWithAggregatesFilter<"PriceAlert"> | string | null
+  targetPrice?: Prisma.DecimalWithAggregatesFilter<"PriceAlert"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  link?: Prisma.StringNullableWithAggregatesFilter<"PriceAlert"> | string | null
+  site?: Prisma.StringNullableWithAggregatesFilter<"PriceAlert"> | string | null
   notifiedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"PriceAlert"> | Date | string | null
   isActive?: Prisma.BoolWithAggregatesFilter<"PriceAlert"> | boolean
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"PriceAlert"> | Date | string
@@ -414,10 +476,14 @@ export type PriceAlertScalarWhereWithAggregatesInput = {
 
 export type PriceAlertCreateInput = {
   id?: string
+  bookKey: string
   title: string
-  targetPrice: number
-  link: string
-  site: string
+  author?: string | null
+  titleNorm: string
+  authorNorm?: string | null
+  targetPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
+  link?: string | null
+  site?: string | null
   notifiedAt?: Date | string | null
   isActive?: boolean
   createdAt?: Date | string
@@ -428,6 +494,7 @@ export type PriceAlertCreateInput = {
   triggerGeneration?: number
   notificationStatus?: string
   user: Prisma.UserCreateNestedOneWithoutPriceAlertInput
+  book?: Prisma.BookCreateNestedOneWithoutPriceAlertsInput
   listing?: Prisma.ListingCreateNestedOneWithoutPriceAlertsInput
   notifications?: Prisma.NotificationOutboxCreateNestedManyWithoutAlertInput
 }
@@ -435,11 +502,16 @@ export type PriceAlertCreateInput = {
 export type PriceAlertUncheckedCreateInput = {
   id?: string
   userId: string
+  bookId?: string | null
+  bookKey: string
   listingId?: string | null
   title: string
-  targetPrice: number
-  link: string
-  site: string
+  author?: string | null
+  titleNorm: string
+  authorNorm?: string | null
+  targetPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
+  link?: string | null
+  site?: string | null
   notifiedAt?: Date | string | null
   isActive?: boolean
   createdAt?: Date | string
@@ -454,10 +526,14 @@ export type PriceAlertUncheckedCreateInput = {
 
 export type PriceAlertUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  bookKey?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
-  targetPrice?: Prisma.FloatFieldUpdateOperationsInput | number
-  link?: Prisma.StringFieldUpdateOperationsInput | string
-  site?: Prisma.StringFieldUpdateOperationsInput | string
+  author?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  titleNorm?: Prisma.StringFieldUpdateOperationsInput | string
+  authorNorm?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  targetPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  link?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  site?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   notifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -468,6 +544,7 @@ export type PriceAlertUpdateInput = {
   triggerGeneration?: Prisma.IntFieldUpdateOperationsInput | number
   notificationStatus?: Prisma.StringFieldUpdateOperationsInput | string
   user?: Prisma.UserUpdateOneRequiredWithoutPriceAlertNestedInput
+  book?: Prisma.BookUpdateOneWithoutPriceAlertsNestedInput
   listing?: Prisma.ListingUpdateOneWithoutPriceAlertsNestedInput
   notifications?: Prisma.NotificationOutboxUpdateManyWithoutAlertNestedInput
 }
@@ -475,11 +552,16 @@ export type PriceAlertUpdateInput = {
 export type PriceAlertUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
+  bookId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bookKey?: Prisma.StringFieldUpdateOperationsInput | string
   listingId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   title?: Prisma.StringFieldUpdateOperationsInput | string
-  targetPrice?: Prisma.FloatFieldUpdateOperationsInput | number
-  link?: Prisma.StringFieldUpdateOperationsInput | string
-  site?: Prisma.StringFieldUpdateOperationsInput | string
+  author?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  titleNorm?: Prisma.StringFieldUpdateOperationsInput | string
+  authorNorm?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  targetPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  link?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  site?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   notifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -495,11 +577,16 @@ export type PriceAlertUncheckedUpdateInput = {
 export type PriceAlertCreateManyInput = {
   id?: string
   userId: string
+  bookId?: string | null
+  bookKey: string
   listingId?: string | null
   title: string
-  targetPrice: number
-  link: string
-  site: string
+  author?: string | null
+  titleNorm: string
+  authorNorm?: string | null
+  targetPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
+  link?: string | null
+  site?: string | null
   notifiedAt?: Date | string | null
   isActive?: boolean
   createdAt?: Date | string
@@ -513,10 +600,14 @@ export type PriceAlertCreateManyInput = {
 
 export type PriceAlertUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  bookKey?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
-  targetPrice?: Prisma.FloatFieldUpdateOperationsInput | number
-  link?: Prisma.StringFieldUpdateOperationsInput | string
-  site?: Prisma.StringFieldUpdateOperationsInput | string
+  author?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  titleNorm?: Prisma.StringFieldUpdateOperationsInput | string
+  authorNorm?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  targetPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  link?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  site?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   notifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -531,11 +622,16 @@ export type PriceAlertUpdateManyMutationInput = {
 export type PriceAlertUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
+  bookId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bookKey?: Prisma.StringFieldUpdateOperationsInput | string
   listingId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   title?: Prisma.StringFieldUpdateOperationsInput | string
-  targetPrice?: Prisma.FloatFieldUpdateOperationsInput | number
-  link?: Prisma.StringFieldUpdateOperationsInput | string
-  site?: Prisma.StringFieldUpdateOperationsInput | string
+  author?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  titleNorm?: Prisma.StringFieldUpdateOperationsInput | string
+  authorNorm?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  targetPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  link?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  site?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   notifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -557,23 +653,21 @@ export type PriceAlertOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
 }
 
-export type PriceAlertUserIdSiteLinkCompoundUniqueInput = {
+export type PriceAlertUserIdBookKeyCompoundUniqueInput = {
   userId: string
-  site: string
-  link: string
-}
-
-export type PriceAlertUserIdSiteListingIdCompoundUniqueInput = {
-  userId: string
-  site: string
-  listingId: string
+  bookKey: string
 }
 
 export type PriceAlertCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
+  bookId?: Prisma.SortOrder
+  bookKey?: Prisma.SortOrder
   listingId?: Prisma.SortOrder
   title?: Prisma.SortOrder
+  author?: Prisma.SortOrder
+  titleNorm?: Prisma.SortOrder
+  authorNorm?: Prisma.SortOrder
   targetPrice?: Prisma.SortOrder
   link?: Prisma.SortOrder
   site?: Prisma.SortOrder
@@ -597,8 +691,13 @@ export type PriceAlertAvgOrderByAggregateInput = {
 export type PriceAlertMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
+  bookId?: Prisma.SortOrder
+  bookKey?: Prisma.SortOrder
   listingId?: Prisma.SortOrder
   title?: Prisma.SortOrder
+  author?: Prisma.SortOrder
+  titleNorm?: Prisma.SortOrder
+  authorNorm?: Prisma.SortOrder
   targetPrice?: Prisma.SortOrder
   link?: Prisma.SortOrder
   site?: Prisma.SortOrder
@@ -616,8 +715,13 @@ export type PriceAlertMaxOrderByAggregateInput = {
 export type PriceAlertMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
+  bookId?: Prisma.SortOrder
+  bookKey?: Prisma.SortOrder
   listingId?: Prisma.SortOrder
   title?: Prisma.SortOrder
+  author?: Prisma.SortOrder
+  titleNorm?: Prisma.SortOrder
+  authorNorm?: Prisma.SortOrder
   targetPrice?: Prisma.SortOrder
   link?: Prisma.SortOrder
   site?: Prisma.SortOrder
@@ -641,6 +745,48 @@ export type PriceAlertSumOrderByAggregateInput = {
 export type PriceAlertScalarRelationFilter = {
   is?: Prisma.PriceAlertWhereInput
   isNot?: Prisma.PriceAlertWhereInput
+}
+
+export type PriceAlertCreateNestedManyWithoutBookInput = {
+  create?: Prisma.XOR<Prisma.PriceAlertCreateWithoutBookInput, Prisma.PriceAlertUncheckedCreateWithoutBookInput> | Prisma.PriceAlertCreateWithoutBookInput[] | Prisma.PriceAlertUncheckedCreateWithoutBookInput[]
+  connectOrCreate?: Prisma.PriceAlertCreateOrConnectWithoutBookInput | Prisma.PriceAlertCreateOrConnectWithoutBookInput[]
+  createMany?: Prisma.PriceAlertCreateManyBookInputEnvelope
+  connect?: Prisma.PriceAlertWhereUniqueInput | Prisma.PriceAlertWhereUniqueInput[]
+}
+
+export type PriceAlertUncheckedCreateNestedManyWithoutBookInput = {
+  create?: Prisma.XOR<Prisma.PriceAlertCreateWithoutBookInput, Prisma.PriceAlertUncheckedCreateWithoutBookInput> | Prisma.PriceAlertCreateWithoutBookInput[] | Prisma.PriceAlertUncheckedCreateWithoutBookInput[]
+  connectOrCreate?: Prisma.PriceAlertCreateOrConnectWithoutBookInput | Prisma.PriceAlertCreateOrConnectWithoutBookInput[]
+  createMany?: Prisma.PriceAlertCreateManyBookInputEnvelope
+  connect?: Prisma.PriceAlertWhereUniqueInput | Prisma.PriceAlertWhereUniqueInput[]
+}
+
+export type PriceAlertUpdateManyWithoutBookNestedInput = {
+  create?: Prisma.XOR<Prisma.PriceAlertCreateWithoutBookInput, Prisma.PriceAlertUncheckedCreateWithoutBookInput> | Prisma.PriceAlertCreateWithoutBookInput[] | Prisma.PriceAlertUncheckedCreateWithoutBookInput[]
+  connectOrCreate?: Prisma.PriceAlertCreateOrConnectWithoutBookInput | Prisma.PriceAlertCreateOrConnectWithoutBookInput[]
+  upsert?: Prisma.PriceAlertUpsertWithWhereUniqueWithoutBookInput | Prisma.PriceAlertUpsertWithWhereUniqueWithoutBookInput[]
+  createMany?: Prisma.PriceAlertCreateManyBookInputEnvelope
+  set?: Prisma.PriceAlertWhereUniqueInput | Prisma.PriceAlertWhereUniqueInput[]
+  disconnect?: Prisma.PriceAlertWhereUniqueInput | Prisma.PriceAlertWhereUniqueInput[]
+  delete?: Prisma.PriceAlertWhereUniqueInput | Prisma.PriceAlertWhereUniqueInput[]
+  connect?: Prisma.PriceAlertWhereUniqueInput | Prisma.PriceAlertWhereUniqueInput[]
+  update?: Prisma.PriceAlertUpdateWithWhereUniqueWithoutBookInput | Prisma.PriceAlertUpdateWithWhereUniqueWithoutBookInput[]
+  updateMany?: Prisma.PriceAlertUpdateManyWithWhereWithoutBookInput | Prisma.PriceAlertUpdateManyWithWhereWithoutBookInput[]
+  deleteMany?: Prisma.PriceAlertScalarWhereInput | Prisma.PriceAlertScalarWhereInput[]
+}
+
+export type PriceAlertUncheckedUpdateManyWithoutBookNestedInput = {
+  create?: Prisma.XOR<Prisma.PriceAlertCreateWithoutBookInput, Prisma.PriceAlertUncheckedCreateWithoutBookInput> | Prisma.PriceAlertCreateWithoutBookInput[] | Prisma.PriceAlertUncheckedCreateWithoutBookInput[]
+  connectOrCreate?: Prisma.PriceAlertCreateOrConnectWithoutBookInput | Prisma.PriceAlertCreateOrConnectWithoutBookInput[]
+  upsert?: Prisma.PriceAlertUpsertWithWhereUniqueWithoutBookInput | Prisma.PriceAlertUpsertWithWhereUniqueWithoutBookInput[]
+  createMany?: Prisma.PriceAlertCreateManyBookInputEnvelope
+  set?: Prisma.PriceAlertWhereUniqueInput | Prisma.PriceAlertWhereUniqueInput[]
+  disconnect?: Prisma.PriceAlertWhereUniqueInput | Prisma.PriceAlertWhereUniqueInput[]
+  delete?: Prisma.PriceAlertWhereUniqueInput | Prisma.PriceAlertWhereUniqueInput[]
+  connect?: Prisma.PriceAlertWhereUniqueInput | Prisma.PriceAlertWhereUniqueInput[]
+  update?: Prisma.PriceAlertUpdateWithWhereUniqueWithoutBookInput | Prisma.PriceAlertUpdateWithWhereUniqueWithoutBookInput[]
+  updateMany?: Prisma.PriceAlertUpdateManyWithWhereWithoutBookInput | Prisma.PriceAlertUpdateManyWithWhereWithoutBookInput[]
+  deleteMany?: Prisma.PriceAlertScalarWhereInput | Prisma.PriceAlertScalarWhereInput[]
 }
 
 export type PriceAlertCreateNestedManyWithoutListingInput = {
@@ -683,6 +829,14 @@ export type PriceAlertUncheckedUpdateManyWithoutListingNestedInput = {
   update?: Prisma.PriceAlertUpdateWithWhereUniqueWithoutListingInput | Prisma.PriceAlertUpdateWithWhereUniqueWithoutListingInput[]
   updateMany?: Prisma.PriceAlertUpdateManyWithWhereWithoutListingInput | Prisma.PriceAlertUpdateManyWithWhereWithoutListingInput[]
   deleteMany?: Prisma.PriceAlertScalarWhereInput | Prisma.PriceAlertScalarWhereInput[]
+}
+
+export type DecimalFieldUpdateOperationsInput = {
+  set?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  increment?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  decrement?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  multiply?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  divide?: runtime.Decimal | runtime.DecimalJsLike | number | string
 }
 
 export type BoolFieldUpdateOperationsInput = {
@@ -745,12 +899,16 @@ export type PriceAlertUncheckedUpdateManyWithoutUserNestedInput = {
   deleteMany?: Prisma.PriceAlertScalarWhereInput | Prisma.PriceAlertScalarWhereInput[]
 }
 
-export type PriceAlertCreateWithoutListingInput = {
+export type PriceAlertCreateWithoutBookInput = {
   id?: string
+  bookKey: string
   title: string
-  targetPrice: number
-  link: string
-  site: string
+  author?: string | null
+  titleNorm: string
+  authorNorm?: string | null
+  targetPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
+  link?: string | null
+  site?: string | null
   notifiedAt?: Date | string | null
   isActive?: boolean
   createdAt?: Date | string
@@ -761,16 +919,123 @@ export type PriceAlertCreateWithoutListingInput = {
   triggerGeneration?: number
   notificationStatus?: string
   user: Prisma.UserCreateNestedOneWithoutPriceAlertInput
+  listing?: Prisma.ListingCreateNestedOneWithoutPriceAlertsInput
+  notifications?: Prisma.NotificationOutboxCreateNestedManyWithoutAlertInput
+}
+
+export type PriceAlertUncheckedCreateWithoutBookInput = {
+  id?: string
+  userId: string
+  bookKey: string
+  listingId?: string | null
+  title: string
+  author?: string | null
+  titleNorm: string
+  authorNorm?: string | null
+  targetPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
+  link?: string | null
+  site?: string | null
+  notifiedAt?: Date | string | null
+  isActive?: boolean
+  createdAt?: Date | string
+  lastCheckedAt?: Date | string | null
+  lastKnownPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  checkStatus?: string
+  lastError?: string | null
+  triggerGeneration?: number
+  notificationStatus?: string
+  notifications?: Prisma.NotificationOutboxUncheckedCreateNestedManyWithoutAlertInput
+}
+
+export type PriceAlertCreateOrConnectWithoutBookInput = {
+  where: Prisma.PriceAlertWhereUniqueInput
+  create: Prisma.XOR<Prisma.PriceAlertCreateWithoutBookInput, Prisma.PriceAlertUncheckedCreateWithoutBookInput>
+}
+
+export type PriceAlertCreateManyBookInputEnvelope = {
+  data: Prisma.PriceAlertCreateManyBookInput | Prisma.PriceAlertCreateManyBookInput[]
+  skipDuplicates?: boolean
+}
+
+export type PriceAlertUpsertWithWhereUniqueWithoutBookInput = {
+  where: Prisma.PriceAlertWhereUniqueInput
+  update: Prisma.XOR<Prisma.PriceAlertUpdateWithoutBookInput, Prisma.PriceAlertUncheckedUpdateWithoutBookInput>
+  create: Prisma.XOR<Prisma.PriceAlertCreateWithoutBookInput, Prisma.PriceAlertUncheckedCreateWithoutBookInput>
+}
+
+export type PriceAlertUpdateWithWhereUniqueWithoutBookInput = {
+  where: Prisma.PriceAlertWhereUniqueInput
+  data: Prisma.XOR<Prisma.PriceAlertUpdateWithoutBookInput, Prisma.PriceAlertUncheckedUpdateWithoutBookInput>
+}
+
+export type PriceAlertUpdateManyWithWhereWithoutBookInput = {
+  where: Prisma.PriceAlertScalarWhereInput
+  data: Prisma.XOR<Prisma.PriceAlertUpdateManyMutationInput, Prisma.PriceAlertUncheckedUpdateManyWithoutBookInput>
+}
+
+export type PriceAlertScalarWhereInput = {
+  AND?: Prisma.PriceAlertScalarWhereInput | Prisma.PriceAlertScalarWhereInput[]
+  OR?: Prisma.PriceAlertScalarWhereInput[]
+  NOT?: Prisma.PriceAlertScalarWhereInput | Prisma.PriceAlertScalarWhereInput[]
+  id?: Prisma.StringFilter<"PriceAlert"> | string
+  userId?: Prisma.StringFilter<"PriceAlert"> | string
+  bookId?: Prisma.StringNullableFilter<"PriceAlert"> | string | null
+  bookKey?: Prisma.StringFilter<"PriceAlert"> | string
+  listingId?: Prisma.StringNullableFilter<"PriceAlert"> | string | null
+  title?: Prisma.StringFilter<"PriceAlert"> | string
+  author?: Prisma.StringNullableFilter<"PriceAlert"> | string | null
+  titleNorm?: Prisma.StringFilter<"PriceAlert"> | string
+  authorNorm?: Prisma.StringNullableFilter<"PriceAlert"> | string | null
+  targetPrice?: Prisma.DecimalFilter<"PriceAlert"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  link?: Prisma.StringNullableFilter<"PriceAlert"> | string | null
+  site?: Prisma.StringNullableFilter<"PriceAlert"> | string | null
+  notifiedAt?: Prisma.DateTimeNullableFilter<"PriceAlert"> | Date | string | null
+  isActive?: Prisma.BoolFilter<"PriceAlert"> | boolean
+  createdAt?: Prisma.DateTimeFilter<"PriceAlert"> | Date | string
+  lastCheckedAt?: Prisma.DateTimeNullableFilter<"PriceAlert"> | Date | string | null
+  lastKnownPrice?: Prisma.DecimalNullableFilter<"PriceAlert"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  checkStatus?: Prisma.StringFilter<"PriceAlert"> | string
+  lastError?: Prisma.StringNullableFilter<"PriceAlert"> | string | null
+  triggerGeneration?: Prisma.IntFilter<"PriceAlert"> | number
+  notificationStatus?: Prisma.StringFilter<"PriceAlert"> | string
+}
+
+export type PriceAlertCreateWithoutListingInput = {
+  id?: string
+  bookKey: string
+  title: string
+  author?: string | null
+  titleNorm: string
+  authorNorm?: string | null
+  targetPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
+  link?: string | null
+  site?: string | null
+  notifiedAt?: Date | string | null
+  isActive?: boolean
+  createdAt?: Date | string
+  lastCheckedAt?: Date | string | null
+  lastKnownPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  checkStatus?: string
+  lastError?: string | null
+  triggerGeneration?: number
+  notificationStatus?: string
+  user: Prisma.UserCreateNestedOneWithoutPriceAlertInput
+  book?: Prisma.BookCreateNestedOneWithoutPriceAlertsInput
   notifications?: Prisma.NotificationOutboxCreateNestedManyWithoutAlertInput
 }
 
 export type PriceAlertUncheckedCreateWithoutListingInput = {
   id?: string
   userId: string
+  bookId?: string | null
+  bookKey: string
   title: string
-  targetPrice: number
-  link: string
-  site: string
+  author?: string | null
+  titleNorm: string
+  authorNorm?: string | null
+  targetPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
+  link?: string | null
+  site?: string | null
   notifiedAt?: Date | string | null
   isActive?: boolean
   createdAt?: Date | string
@@ -809,34 +1074,16 @@ export type PriceAlertUpdateManyWithWhereWithoutListingInput = {
   data: Prisma.XOR<Prisma.PriceAlertUpdateManyMutationInput, Prisma.PriceAlertUncheckedUpdateManyWithoutListingInput>
 }
 
-export type PriceAlertScalarWhereInput = {
-  AND?: Prisma.PriceAlertScalarWhereInput | Prisma.PriceAlertScalarWhereInput[]
-  OR?: Prisma.PriceAlertScalarWhereInput[]
-  NOT?: Prisma.PriceAlertScalarWhereInput | Prisma.PriceAlertScalarWhereInput[]
-  id?: Prisma.StringFilter<"PriceAlert"> | string
-  userId?: Prisma.StringFilter<"PriceAlert"> | string
-  listingId?: Prisma.StringNullableFilter<"PriceAlert"> | string | null
-  title?: Prisma.StringFilter<"PriceAlert"> | string
-  targetPrice?: Prisma.FloatFilter<"PriceAlert"> | number
-  link?: Prisma.StringFilter<"PriceAlert"> | string
-  site?: Prisma.StringFilter<"PriceAlert"> | string
-  notifiedAt?: Prisma.DateTimeNullableFilter<"PriceAlert"> | Date | string | null
-  isActive?: Prisma.BoolFilter<"PriceAlert"> | boolean
-  createdAt?: Prisma.DateTimeFilter<"PriceAlert"> | Date | string
-  lastCheckedAt?: Prisma.DateTimeNullableFilter<"PriceAlert"> | Date | string | null
-  lastKnownPrice?: Prisma.DecimalNullableFilter<"PriceAlert"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  checkStatus?: Prisma.StringFilter<"PriceAlert"> | string
-  lastError?: Prisma.StringNullableFilter<"PriceAlert"> | string | null
-  triggerGeneration?: Prisma.IntFilter<"PriceAlert"> | number
-  notificationStatus?: Prisma.StringFilter<"PriceAlert"> | string
-}
-
 export type PriceAlertCreateWithoutNotificationsInput = {
   id?: string
+  bookKey: string
   title: string
-  targetPrice: number
-  link: string
-  site: string
+  author?: string | null
+  titleNorm: string
+  authorNorm?: string | null
+  targetPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
+  link?: string | null
+  site?: string | null
   notifiedAt?: Date | string | null
   isActive?: boolean
   createdAt?: Date | string
@@ -847,17 +1094,23 @@ export type PriceAlertCreateWithoutNotificationsInput = {
   triggerGeneration?: number
   notificationStatus?: string
   user: Prisma.UserCreateNestedOneWithoutPriceAlertInput
+  book?: Prisma.BookCreateNestedOneWithoutPriceAlertsInput
   listing?: Prisma.ListingCreateNestedOneWithoutPriceAlertsInput
 }
 
 export type PriceAlertUncheckedCreateWithoutNotificationsInput = {
   id?: string
   userId: string
+  bookId?: string | null
+  bookKey: string
   listingId?: string | null
   title: string
-  targetPrice: number
-  link: string
-  site: string
+  author?: string | null
+  titleNorm: string
+  authorNorm?: string | null
+  targetPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
+  link?: string | null
+  site?: string | null
   notifiedAt?: Date | string | null
   isActive?: boolean
   createdAt?: Date | string
@@ -887,10 +1140,14 @@ export type PriceAlertUpdateToOneWithWhereWithoutNotificationsInput = {
 
 export type PriceAlertUpdateWithoutNotificationsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  bookKey?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
-  targetPrice?: Prisma.FloatFieldUpdateOperationsInput | number
-  link?: Prisma.StringFieldUpdateOperationsInput | string
-  site?: Prisma.StringFieldUpdateOperationsInput | string
+  author?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  titleNorm?: Prisma.StringFieldUpdateOperationsInput | string
+  authorNorm?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  targetPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  link?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  site?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   notifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -901,17 +1158,23 @@ export type PriceAlertUpdateWithoutNotificationsInput = {
   triggerGeneration?: Prisma.IntFieldUpdateOperationsInput | number
   notificationStatus?: Prisma.StringFieldUpdateOperationsInput | string
   user?: Prisma.UserUpdateOneRequiredWithoutPriceAlertNestedInput
+  book?: Prisma.BookUpdateOneWithoutPriceAlertsNestedInput
   listing?: Prisma.ListingUpdateOneWithoutPriceAlertsNestedInput
 }
 
 export type PriceAlertUncheckedUpdateWithoutNotificationsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
+  bookId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bookKey?: Prisma.StringFieldUpdateOperationsInput | string
   listingId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   title?: Prisma.StringFieldUpdateOperationsInput | string
-  targetPrice?: Prisma.FloatFieldUpdateOperationsInput | number
-  link?: Prisma.StringFieldUpdateOperationsInput | string
-  site?: Prisma.StringFieldUpdateOperationsInput | string
+  author?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  titleNorm?: Prisma.StringFieldUpdateOperationsInput | string
+  authorNorm?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  targetPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  link?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  site?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   notifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -925,10 +1188,14 @@ export type PriceAlertUncheckedUpdateWithoutNotificationsInput = {
 
 export type PriceAlertCreateWithoutUserInput = {
   id?: string
+  bookKey: string
   title: string
-  targetPrice: number
-  link: string
-  site: string
+  author?: string | null
+  titleNorm: string
+  authorNorm?: string | null
+  targetPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
+  link?: string | null
+  site?: string | null
   notifiedAt?: Date | string | null
   isActive?: boolean
   createdAt?: Date | string
@@ -938,17 +1205,23 @@ export type PriceAlertCreateWithoutUserInput = {
   lastError?: string | null
   triggerGeneration?: number
   notificationStatus?: string
+  book?: Prisma.BookCreateNestedOneWithoutPriceAlertsInput
   listing?: Prisma.ListingCreateNestedOneWithoutPriceAlertsInput
   notifications?: Prisma.NotificationOutboxCreateNestedManyWithoutAlertInput
 }
 
 export type PriceAlertUncheckedCreateWithoutUserInput = {
   id?: string
+  bookId?: string | null
+  bookKey: string
   listingId?: string | null
   title: string
-  targetPrice: number
-  link: string
-  site: string
+  author?: string | null
+  titleNorm: string
+  authorNorm?: string | null
+  targetPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
+  link?: string | null
+  site?: string | null
   notifiedAt?: Date | string | null
   isActive?: boolean
   createdAt?: Date | string
@@ -987,13 +1260,112 @@ export type PriceAlertUpdateManyWithWhereWithoutUserInput = {
   data: Prisma.XOR<Prisma.PriceAlertUpdateManyMutationInput, Prisma.PriceAlertUncheckedUpdateManyWithoutUserInput>
 }
 
+export type PriceAlertCreateManyBookInput = {
+  id?: string
+  userId: string
+  bookKey: string
+  listingId?: string | null
+  title: string
+  author?: string | null
+  titleNorm: string
+  authorNorm?: string | null
+  targetPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
+  link?: string | null
+  site?: string | null
+  notifiedAt?: Date | string | null
+  isActive?: boolean
+  createdAt?: Date | string
+  lastCheckedAt?: Date | string | null
+  lastKnownPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  checkStatus?: string
+  lastError?: string | null
+  triggerGeneration?: number
+  notificationStatus?: string
+}
+
+export type PriceAlertUpdateWithoutBookInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  bookKey?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  author?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  titleNorm?: Prisma.StringFieldUpdateOperationsInput | string
+  authorNorm?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  targetPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  link?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  site?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  lastCheckedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastKnownPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  checkStatus?: Prisma.StringFieldUpdateOperationsInput | string
+  lastError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  triggerGeneration?: Prisma.IntFieldUpdateOperationsInput | number
+  notificationStatus?: Prisma.StringFieldUpdateOperationsInput | string
+  user?: Prisma.UserUpdateOneRequiredWithoutPriceAlertNestedInput
+  listing?: Prisma.ListingUpdateOneWithoutPriceAlertsNestedInput
+  notifications?: Prisma.NotificationOutboxUpdateManyWithoutAlertNestedInput
+}
+
+export type PriceAlertUncheckedUpdateWithoutBookInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  bookKey?: Prisma.StringFieldUpdateOperationsInput | string
+  listingId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  author?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  titleNorm?: Prisma.StringFieldUpdateOperationsInput | string
+  authorNorm?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  targetPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  link?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  site?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  lastCheckedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastKnownPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  checkStatus?: Prisma.StringFieldUpdateOperationsInput | string
+  lastError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  triggerGeneration?: Prisma.IntFieldUpdateOperationsInput | number
+  notificationStatus?: Prisma.StringFieldUpdateOperationsInput | string
+  notifications?: Prisma.NotificationOutboxUncheckedUpdateManyWithoutAlertNestedInput
+}
+
+export type PriceAlertUncheckedUpdateManyWithoutBookInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  bookKey?: Prisma.StringFieldUpdateOperationsInput | string
+  listingId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  author?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  titleNorm?: Prisma.StringFieldUpdateOperationsInput | string
+  authorNorm?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  targetPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  link?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  site?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  lastCheckedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastKnownPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  checkStatus?: Prisma.StringFieldUpdateOperationsInput | string
+  lastError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  triggerGeneration?: Prisma.IntFieldUpdateOperationsInput | number
+  notificationStatus?: Prisma.StringFieldUpdateOperationsInput | string
+}
+
 export type PriceAlertCreateManyListingInput = {
   id?: string
   userId: string
+  bookId?: string | null
+  bookKey: string
   title: string
-  targetPrice: number
-  link: string
-  site: string
+  author?: string | null
+  titleNorm: string
+  authorNorm?: string | null
+  targetPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
+  link?: string | null
+  site?: string | null
   notifiedAt?: Date | string | null
   isActive?: boolean
   createdAt?: Date | string
@@ -1007,10 +1379,14 @@ export type PriceAlertCreateManyListingInput = {
 
 export type PriceAlertUpdateWithoutListingInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  bookKey?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
-  targetPrice?: Prisma.FloatFieldUpdateOperationsInput | number
-  link?: Prisma.StringFieldUpdateOperationsInput | string
-  site?: Prisma.StringFieldUpdateOperationsInput | string
+  author?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  titleNorm?: Prisma.StringFieldUpdateOperationsInput | string
+  authorNorm?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  targetPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  link?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  site?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   notifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1021,16 +1397,22 @@ export type PriceAlertUpdateWithoutListingInput = {
   triggerGeneration?: Prisma.IntFieldUpdateOperationsInput | number
   notificationStatus?: Prisma.StringFieldUpdateOperationsInput | string
   user?: Prisma.UserUpdateOneRequiredWithoutPriceAlertNestedInput
+  book?: Prisma.BookUpdateOneWithoutPriceAlertsNestedInput
   notifications?: Prisma.NotificationOutboxUpdateManyWithoutAlertNestedInput
 }
 
 export type PriceAlertUncheckedUpdateWithoutListingInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
+  bookId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bookKey?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
-  targetPrice?: Prisma.FloatFieldUpdateOperationsInput | number
-  link?: Prisma.StringFieldUpdateOperationsInput | string
-  site?: Prisma.StringFieldUpdateOperationsInput | string
+  author?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  titleNorm?: Prisma.StringFieldUpdateOperationsInput | string
+  authorNorm?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  targetPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  link?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  site?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   notifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1046,10 +1428,15 @@ export type PriceAlertUncheckedUpdateWithoutListingInput = {
 export type PriceAlertUncheckedUpdateManyWithoutListingInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
+  bookId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bookKey?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
-  targetPrice?: Prisma.FloatFieldUpdateOperationsInput | number
-  link?: Prisma.StringFieldUpdateOperationsInput | string
-  site?: Prisma.StringFieldUpdateOperationsInput | string
+  author?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  titleNorm?: Prisma.StringFieldUpdateOperationsInput | string
+  authorNorm?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  targetPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  link?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  site?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   notifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1063,11 +1450,16 @@ export type PriceAlertUncheckedUpdateManyWithoutListingInput = {
 
 export type PriceAlertCreateManyUserInput = {
   id?: string
+  bookId?: string | null
+  bookKey: string
   listingId?: string | null
   title: string
-  targetPrice: number
-  link: string
-  site: string
+  author?: string | null
+  titleNorm: string
+  authorNorm?: string | null
+  targetPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
+  link?: string | null
+  site?: string | null
   notifiedAt?: Date | string | null
   isActive?: boolean
   createdAt?: Date | string
@@ -1081,10 +1473,14 @@ export type PriceAlertCreateManyUserInput = {
 
 export type PriceAlertUpdateWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  bookKey?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
-  targetPrice?: Prisma.FloatFieldUpdateOperationsInput | number
-  link?: Prisma.StringFieldUpdateOperationsInput | string
-  site?: Prisma.StringFieldUpdateOperationsInput | string
+  author?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  titleNorm?: Prisma.StringFieldUpdateOperationsInput | string
+  authorNorm?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  targetPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  link?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  site?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   notifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1094,17 +1490,23 @@ export type PriceAlertUpdateWithoutUserInput = {
   lastError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   triggerGeneration?: Prisma.IntFieldUpdateOperationsInput | number
   notificationStatus?: Prisma.StringFieldUpdateOperationsInput | string
+  book?: Prisma.BookUpdateOneWithoutPriceAlertsNestedInput
   listing?: Prisma.ListingUpdateOneWithoutPriceAlertsNestedInput
   notifications?: Prisma.NotificationOutboxUpdateManyWithoutAlertNestedInput
 }
 
 export type PriceAlertUncheckedUpdateWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  bookId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bookKey?: Prisma.StringFieldUpdateOperationsInput | string
   listingId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   title?: Prisma.StringFieldUpdateOperationsInput | string
-  targetPrice?: Prisma.FloatFieldUpdateOperationsInput | number
-  link?: Prisma.StringFieldUpdateOperationsInput | string
-  site?: Prisma.StringFieldUpdateOperationsInput | string
+  author?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  titleNorm?: Prisma.StringFieldUpdateOperationsInput | string
+  authorNorm?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  targetPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  link?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  site?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   notifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1119,11 +1521,16 @@ export type PriceAlertUncheckedUpdateWithoutUserInput = {
 
 export type PriceAlertUncheckedUpdateManyWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  bookId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bookKey?: Prisma.StringFieldUpdateOperationsInput | string
   listingId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   title?: Prisma.StringFieldUpdateOperationsInput | string
-  targetPrice?: Prisma.FloatFieldUpdateOperationsInput | number
-  link?: Prisma.StringFieldUpdateOperationsInput | string
-  site?: Prisma.StringFieldUpdateOperationsInput | string
+  author?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  titleNorm?: Prisma.StringFieldUpdateOperationsInput | string
+  authorNorm?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  targetPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  link?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  site?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   notifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1169,8 +1576,13 @@ export type PriceAlertCountOutputTypeCountNotificationsArgs<ExtArgs extends runt
 export type PriceAlertSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   userId?: boolean
+  bookId?: boolean
+  bookKey?: boolean
   listingId?: boolean
   title?: boolean
+  author?: boolean
+  titleNorm?: boolean
+  authorNorm?: boolean
   targetPrice?: boolean
   link?: boolean
   site?: boolean
@@ -1184,6 +1596,7 @@ export type PriceAlertSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   triggerGeneration?: boolean
   notificationStatus?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  book?: boolean | Prisma.PriceAlert$bookArgs<ExtArgs>
   listing?: boolean | Prisma.PriceAlert$listingArgs<ExtArgs>
   notifications?: boolean | Prisma.PriceAlert$notificationsArgs<ExtArgs>
   _count?: boolean | Prisma.PriceAlertCountOutputTypeDefaultArgs<ExtArgs>
@@ -1192,8 +1605,13 @@ export type PriceAlertSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
 export type PriceAlertSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   userId?: boolean
+  bookId?: boolean
+  bookKey?: boolean
   listingId?: boolean
   title?: boolean
+  author?: boolean
+  titleNorm?: boolean
+  authorNorm?: boolean
   targetPrice?: boolean
   link?: boolean
   site?: boolean
@@ -1207,14 +1625,20 @@ export type PriceAlertSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Ex
   triggerGeneration?: boolean
   notificationStatus?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  book?: boolean | Prisma.PriceAlert$bookArgs<ExtArgs>
   listing?: boolean | Prisma.PriceAlert$listingArgs<ExtArgs>
 }, ExtArgs["result"]["priceAlert"]>
 
 export type PriceAlertSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   userId?: boolean
+  bookId?: boolean
+  bookKey?: boolean
   listingId?: boolean
   title?: boolean
+  author?: boolean
+  titleNorm?: boolean
+  authorNorm?: boolean
   targetPrice?: boolean
   link?: boolean
   site?: boolean
@@ -1228,14 +1652,20 @@ export type PriceAlertSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Ex
   triggerGeneration?: boolean
   notificationStatus?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  book?: boolean | Prisma.PriceAlert$bookArgs<ExtArgs>
   listing?: boolean | Prisma.PriceAlert$listingArgs<ExtArgs>
 }, ExtArgs["result"]["priceAlert"]>
 
 export type PriceAlertSelectScalar = {
   id?: boolean
   userId?: boolean
+  bookId?: boolean
+  bookKey?: boolean
   listingId?: boolean
   title?: boolean
+  author?: boolean
+  titleNorm?: boolean
+  authorNorm?: boolean
   targetPrice?: boolean
   link?: boolean
   site?: boolean
@@ -1250,19 +1680,22 @@ export type PriceAlertSelectScalar = {
   notificationStatus?: boolean
 }
 
-export type PriceAlertOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "listingId" | "title" | "targetPrice" | "link" | "site" | "notifiedAt" | "isActive" | "createdAt" | "lastCheckedAt" | "lastKnownPrice" | "checkStatus" | "lastError" | "triggerGeneration" | "notificationStatus", ExtArgs["result"]["priceAlert"]>
+export type PriceAlertOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "bookId" | "bookKey" | "listingId" | "title" | "author" | "titleNorm" | "authorNorm" | "targetPrice" | "link" | "site" | "notifiedAt" | "isActive" | "createdAt" | "lastCheckedAt" | "lastKnownPrice" | "checkStatus" | "lastError" | "triggerGeneration" | "notificationStatus", ExtArgs["result"]["priceAlert"]>
 export type PriceAlertInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  book?: boolean | Prisma.PriceAlert$bookArgs<ExtArgs>
   listing?: boolean | Prisma.PriceAlert$listingArgs<ExtArgs>
   notifications?: boolean | Prisma.PriceAlert$notificationsArgs<ExtArgs>
   _count?: boolean | Prisma.PriceAlertCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type PriceAlertIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  book?: boolean | Prisma.PriceAlert$bookArgs<ExtArgs>
   listing?: boolean | Prisma.PriceAlert$listingArgs<ExtArgs>
 }
 export type PriceAlertIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  book?: boolean | Prisma.PriceAlert$bookArgs<ExtArgs>
   listing?: boolean | Prisma.PriceAlert$listingArgs<ExtArgs>
 }
 
@@ -1270,17 +1703,23 @@ export type $PriceAlertPayload<ExtArgs extends runtime.Types.Extensions.Internal
   name: "PriceAlert"
   objects: {
     user: Prisma.$UserPayload<ExtArgs>
+    book: Prisma.$BookPayload<ExtArgs> | null
     listing: Prisma.$ListingPayload<ExtArgs> | null
     notifications: Prisma.$NotificationOutboxPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     userId: string
+    bookId: string | null
+    bookKey: string
     listingId: string | null
     title: string
-    targetPrice: number
-    link: string
-    site: string
+    author: string | null
+    titleNorm: string
+    authorNorm: string | null
+    targetPrice: runtime.Decimal
+    link: string | null
+    site: string | null
     notifiedAt: Date | null
     isActive: boolean
     createdAt: Date
@@ -1685,6 +2124,7 @@ readonly fields: PriceAlertFieldRefs;
 export interface Prisma__PriceAlertClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   user<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  book<T extends Prisma.PriceAlert$bookArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.PriceAlert$bookArgs<ExtArgs>>): Prisma.Prisma__BookClient<runtime.Types.Result.GetResult<Prisma.$BookPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   listing<T extends Prisma.PriceAlert$listingArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.PriceAlert$listingArgs<ExtArgs>>): Prisma.Prisma__ListingClient<runtime.Types.Result.GetResult<Prisma.$ListingPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   notifications<T extends Prisma.PriceAlert$notificationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.PriceAlert$notificationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$NotificationOutboxPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
@@ -1718,9 +2158,14 @@ export interface Prisma__PriceAlertClient<T, Null = never, ExtArgs extends runti
 export interface PriceAlertFieldRefs {
   readonly id: Prisma.FieldRef<"PriceAlert", 'String'>
   readonly userId: Prisma.FieldRef<"PriceAlert", 'String'>
+  readonly bookId: Prisma.FieldRef<"PriceAlert", 'String'>
+  readonly bookKey: Prisma.FieldRef<"PriceAlert", 'String'>
   readonly listingId: Prisma.FieldRef<"PriceAlert", 'String'>
   readonly title: Prisma.FieldRef<"PriceAlert", 'String'>
-  readonly targetPrice: Prisma.FieldRef<"PriceAlert", 'Float'>
+  readonly author: Prisma.FieldRef<"PriceAlert", 'String'>
+  readonly titleNorm: Prisma.FieldRef<"PriceAlert", 'String'>
+  readonly authorNorm: Prisma.FieldRef<"PriceAlert", 'String'>
+  readonly targetPrice: Prisma.FieldRef<"PriceAlert", 'Decimal'>
   readonly link: Prisma.FieldRef<"PriceAlert", 'String'>
   readonly site: Prisma.FieldRef<"PriceAlert", 'String'>
   readonly notifiedAt: Prisma.FieldRef<"PriceAlert", 'DateTime'>
@@ -2130,6 +2575,25 @@ export type PriceAlertDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.In
    * Limit how many PriceAlerts to delete.
    */
   limit?: number
+}
+
+/**
+ * PriceAlert.book
+ */
+export type PriceAlert$bookArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Book
+   */
+  select?: Prisma.BookSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Book
+   */
+  omit?: Prisma.BookOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.BookInclude<ExtArgs> | null
+  where?: Prisma.BookWhereInput
 }
 
 /**

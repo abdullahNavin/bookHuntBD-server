@@ -43,6 +43,11 @@ export type BookCache = Prisma.BookCacheModel
  */
 export type ClickOut = Prisma.ClickOutModel
 /**
+ * Model ContactInquiry
+ * 
+ */
+export type ContactInquiry = Prisma.ContactInquiryModel
+/**
  * Model FeaturedItem
  * 
  */

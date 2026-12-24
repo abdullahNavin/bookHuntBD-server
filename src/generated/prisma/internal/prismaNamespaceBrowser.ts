@@ -56,6 +56,7 @@ export const ModelName = {
   Book: 'Book',
   BookCache: 'BookCache',
   ClickOut: 'ClickOut',
+  ContactInquiry: 'ContactInquiry',
   FeaturedItem: 'FeaturedItem',
   Listing: 'Listing',
   NewsletterSubscriber: 'NewsletterSubscriber',
@@ -171,6 +172,19 @@ export const ClickOutScalarFieldEnum = {
 export type ClickOutScalarFieldEnum = (typeof ClickOutScalarFieldEnum)[keyof typeof ClickOutScalarFieldEnum]
 
 
+export const ContactInquiryScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  email: 'email',
+  category: 'category',
+  message: 'message',
+  status: 'status',
+  createdAt: 'createdAt'
+} as const
+
+export type ContactInquiryScalarFieldEnum = (typeof ContactInquiryScalarFieldEnum)[keyof typeof ContactInquiryScalarFieldEnum]
+
+
 export const FeaturedItemScalarFieldEnum = {
   id: 'id',
   kind: 'kind',
@@ -225,8 +239,13 @@ export type NewsletterSubscriberScalarFieldEnum = (typeof NewsletterSubscriberSc
 export const PriceAlertScalarFieldEnum = {
   id: 'id',
   userId: 'userId',
+  bookId: 'bookId',
+  bookKey: 'bookKey',
   listingId: 'listingId',
   title: 'title',
+  author: 'author',
+  titleNorm: 'titleNorm',
+  authorNorm: 'authorNorm',
   targetPrice: 'targetPrice',
   link: 'link',
   site: 'site',

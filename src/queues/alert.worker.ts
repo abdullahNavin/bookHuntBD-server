@@ -4,8 +4,9 @@ import { Prisma } from "../generated/prisma/client.js";
 import { redis } from "../lib/redis.js";
 import { prisma } from "../lib/prisma.js";
 import { logEvent } from "../lib/logger.js";
-import { scrapers, withTimeout } from "../scrapers/index.js";
-import { normalizeListingUrl } from "../modules/books/listing-identity.js";
+import { withTimeout } from "../scrapers/index.js";
+import { getActiveScrapers } from "../modules/stores/store.service.js";
+import { evaluateBookAlertAcrossSites, type SiteSearchOutcome } from "./alert-matching.js";
 import { sendPriceAlertEmail } from "../lib/email.js";
 import { config } from "../config.js";
 import { ensureEmailPauseToken } from "../modules/users/email-preferences.service.js";
@@ -57,6 +58,8 @@ async function updateAlertCheck(
         lastCheckedAt: Date;
         checkStatus: string;
         lastKnownPrice?: Prisma.Decimal;
+        site?: string;
+        link?: string;
         lastError: string | null;
     }
 ) {
@@ -70,22 +73,22 @@ async function createNotificationForTriggeredAlert(
     alert: {
         id: string;
         triggerGeneration: number;
-        targetPrice: number;
+        targetPrice: Prisma.Decimal;
         title: string;
-        link: string;
-        site: string;
         user: { email: string; emailAlertsPaused: boolean };
     },
     currentPrice: number,
+    matchedSite: string,
+    matchedLink: string,
     checkedAt: Date
 ) {
     const idempotencyKey = alertNotificationIdempotencyKey(alert.id, alert.triggerGeneration);
     const payload: Prisma.InputJsonObject = {
         bookTitle: alert.title,
         currentPrice,
-        targetPrice: alert.targetPrice,
-        bookLink: alert.link,
-        site: alert.site,
+        targetPrice: Number(alert.targetPrice),
+        bookLink: matchedLink,
+        site: matchedSite,
     };
 
     if (alert.user.emailAlertsPaused) {
@@ -101,6 +104,8 @@ async function createNotificationForTriggeredAlert(
                 notifiedAt: checkedAt,
                 lastCheckedAt: checkedAt,
                 lastKnownPrice: new Prisma.Decimal(currentPrice.toFixed(2)),
+                site: matchedSite,
+                link: matchedLink,
                 checkStatus: "TRIGGERED",
                 lastError: null,
                 notificationStatus: "SUPPRESSED",
@@ -122,6 +127,8 @@ async function createNotificationForTriggeredAlert(
                 notifiedAt: checkedAt,
                 lastCheckedAt: checkedAt,
                 lastKnownPrice: new Prisma.Decimal(currentPrice.toFixed(2)),
+                site: matchedSite,
+                link: matchedLink,
                 checkStatus: "TRIGGERED",
                 lastError: null,
                 notificationStatus: "PENDING",
@@ -160,39 +167,64 @@ async function checkActiveAlerts() {
     });
     logEvent("info", "alerts.check_batch_loaded", { count: alerts.length });
 
+    const { enabled: activeScrapers } = await getActiveScrapers();
     const failures: string[] = [];
     for (const alert of alerts) {
         const checkedAt = new Date();
         try {
-            const scraper = scrapers.find((candidate) => candidate.site === alert.site);
-            if (!scraper) {
+            if (activeScrapers.length === 0) {
                 await updateAlertCheck(alert.id, {
                     lastCheckedAt: checkedAt,
                     checkStatus: "UNAVAILABLE",
-                    lastError: "This bookshop is not available for price checks.",
+                    lastError: "No bookshops are currently enabled for price checks.",
                 });
-                failures.push(`${alert.id}: no scraper registered`);
+                failures.push(`${alert.id}: no enabled scrapers`);
                 continue;
             }
 
-            const results = await withTimeout((signal) => scraper.search(alert.title, signal), 10000);
-            const targetUrl = normalizeListingUrl(alert.site, alert.link);
-            const match = targetUrl
-                ? results.find((result) => normalizeListingUrl(result.site, result.link) === targetUrl)
-                : undefined;
+            const settled = await Promise.allSettled(
+                activeScrapers.map((scraper) =>
+                    withTimeout((signal) => scraper.search(alert.title, signal), 10000)
+                )
+            );
 
-            if (!match) {
+            const outcomes: SiteSearchOutcome[] = settled.map((outcome, index) => ({
+                site: activeScrapers[index].site,
+                ok: outcome.status === "fulfilled",
+                results: outcome.status === "fulfilled" ? outcome.value : [],
+            }));
+
+            const anySucceeded = outcomes.some((outcome) => outcome.ok);
+            if (!anySucceeded) {
+                await updateAlertCheck(alert.id, {
+                    lastCheckedAt: checkedAt,
+                    checkStatus: "FAILED",
+                    lastError: "The latest price check failed across enabled bookshops. We will try again later.",
+                });
+                failures.push(`${alert.id}: all enabled scrapers failed`);
+                continue;
+            }
+
+            const evaluation = evaluateBookAlertAcrossSites(
+                {
+                    titleNorm: alert.titleNorm,
+                    authorNorm: alert.authorNorm,
+                    targetPrice: Number(alert.targetPrice),
+                },
+                outcomes
+            );
+
+            if (evaluation.status === "NO_MATCH") {
                 await updateAlertCheck(alert.id, {
                     lastCheckedAt: checkedAt,
                     checkStatus: "NO_MATCH",
-                    lastError: "The tracked listing was not found in the latest bookshop search.",
+                    lastError: "No matching listing was found across enabled bookshops.",
                 });
-                failures.push(`${alert.id}: tracked listing was not returned`);
                 continue;
             }
 
-            const currentPrice = new Prisma.Decimal(match.price.toFixed(2));
-            if (match.inStock === false) {
+            const currentPrice = new Prisma.Decimal(evaluation.bestPrice!.toFixed(2));
+            if (evaluation.status === "OUT_OF_STOCK") {
                 await updateAlertCheck(alert.id, {
                     lastCheckedAt: checkedAt,
                     lastKnownPrice: currentPrice,
@@ -202,12 +234,20 @@ async function checkActiveAlerts() {
                 continue;
             }
 
-            if (match.price <= alert.targetPrice) {
-                await createNotificationForTriggeredAlert(alert, match.price, checkedAt);
+            if (evaluation.status === "QUALIFIED") {
+                await createNotificationForTriggeredAlert(
+                    alert,
+                    evaluation.bestPrice!,
+                    evaluation.bestSite!,
+                    evaluation.bestLink!,
+                    checkedAt
+                );
             } else {
                 await updateAlertCheck(alert.id, {
                     lastCheckedAt: checkedAt,
                     lastKnownPrice: currentPrice,
+                    site: evaluation.bestSite,
+                    link: evaluation.bestLink,
                     checkStatus: "CHECKED",
                     lastError: null,
                 });

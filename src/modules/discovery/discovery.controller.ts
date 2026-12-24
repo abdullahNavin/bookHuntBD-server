@@ -2,7 +2,7 @@ import { Router, type Router as ExpressRouter } from "express";
 import { Prisma } from "../../generated/prisma/client.js";
 import { prisma } from "../../lib/prisma.js";
 import { logEvent } from "../../lib/logger.js";
-import { scrapers } from "../../scrapers/index.js";
+import { getActiveScrapers } from "../stores/store.service.js";
 import { normalizeListingUrl } from "../books/listing-identity.js";
 import { config } from "../../config.js";
 import { z } from "zod";
@@ -28,7 +28,8 @@ router.get("/price-drops", validate({ query: priceDropsQuerySchema }), async (re
         res.json({ items: [], asOf: new Date().toISOString() });
         return;
     }
-    const enabledSites = scrapers.map((scraper) => scraper.site);
+    const { enabled: activeScrapers } = await getActiveScrapers();
+    const enabledSites = activeScrapers.map((scraper) => scraper.site);
     if (enabledSites.length === 0) {
         res.json({ items: [], asOf: new Date().toISOString() });
         return;
@@ -83,6 +84,107 @@ router.get("/price-drops", validate({ query: priceDropsQuerySchema }), async (re
     } catch (error) {
         logEvent("warn", "discovery.price_drops_failed", { requestId: req.requestId ?? null, errorType: error instanceof Error ? error.name : "UnknownError" });
         res.status(503).json({ error: "Price discovery is temporarily unavailable", requestId: req.requestId });
+    }
+});
+
+router.get("/popular", validate({ query: priceDropsQuerySchema }), async (req, res) => {
+    const { enabled: activeScrapers } = await getActiveScrapers();
+    const enabledSites = activeScrapers.map((scraper) => scraper.site);
+    if (enabledSites.length === 0) {
+        res.json({ items: [], source: "none", asOf: new Date().toISOString() });
+        return;
+    }
+
+    const limit = Number((req.query as { limit: string }).limit);
+    try {
+        const since = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000);
+        const topQueries = await prisma.searchLog.groupBy({
+            by: ["queryNorm"],
+            where: { createdAt: { gte: since }, resultCount: { gt: 0 } },
+            _count: { _all: true },
+            orderBy: { _count: { queryNorm: "desc" } },
+            take: limit,
+        });
+
+        if (topQueries.length > 0) {
+            const matchedListings = await Promise.all(
+                topQueries.map(async (q) => {
+                    const listing = await prisma.listing.findFirst({
+                        where: {
+                            site: { in: enabledSites },
+                            inStock: { not: false },
+                            price: { gt: 0 },
+                            title: { contains: q.queryNorm, mode: "insensitive" },
+                        },
+                        orderBy: { lastSeenAt: "desc" },
+                        select: { id: true, title: true, author: true, site: true, url: true, image: true, price: true },
+                    });
+                    return listing ? { ...listing, query: q.queryNorm, searchCount: q._count._all } : null;
+                })
+            );
+
+            const items = matchedListings.flatMap((row) => {
+                if (!row || row.price === null) return [];
+                const link = normalizeListingUrl(row.site, row.url);
+                if (!link) return [];
+                return [{
+                    id: row.id,
+                    title: row.title,
+                    author: row.author,
+                    site: row.site,
+                    link,
+                    image: row.image,
+                    price: Number(row.price),
+                    searchQuery: row.title,
+                }];
+            });
+
+            if (items.length > 0) {
+                res.setHeader("Cache-Control", "public, max-age=60, stale-while-revalidate=300");
+                res.json({ items, source: "search_activity", asOf: new Date().toISOString() });
+                return;
+            }
+        }
+
+        // Fallback: recent observed in-stock listings from enabled stores (editorial/discovery feed, no invented popularity counts)
+        const recent = await prisma.listing.findMany({
+            where: {
+                site: { in: enabledSites },
+                inStock: { not: false },
+                price: { gt: 0 },
+            },
+            orderBy: { lastSeenAt: "desc" },
+            take: limit * 2,
+            select: { id: true, title: true, author: true, site: true, url: true, image: true, price: true },
+        });
+
+        const seenTitles = new Set<string>();
+        const items = [];
+        for (const row of recent) {
+            if (row.price === null) continue;
+            const normTitle = row.title.trim().toLowerCase();
+            if (seenTitles.has(normTitle)) continue;
+            const link = normalizeListingUrl(row.site, row.url);
+            if (!link) continue;
+            seenTitles.add(normTitle);
+            items.push({
+                id: row.id,
+                title: row.title,
+                author: row.author,
+                site: row.site,
+                link,
+                image: row.image,
+                price: Number(row.price),
+                searchQuery: row.title,
+            });
+            if (items.length >= limit) break;
+        }
+
+        res.setHeader("Cache-Control", "public, max-age=60, stale-while-revalidate=300");
+        res.json({ items, source: "recent_listings", asOf: new Date().toISOString() });
+    } catch (error) {
+        logEvent("warn", "discovery.popular_failed", { requestId: req.requestId ?? null, errorType: error instanceof Error ? error.name : "UnknownError" });
+        res.status(503).json({ error: "Book discovery is temporarily unavailable", requestId: req.requestId });
     }
 });
 

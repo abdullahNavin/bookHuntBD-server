@@ -2,6 +2,7 @@ import { Worker } from "bullmq";
 import { redis } from "../lib/redis.js";
 import { prisma } from "../lib/prisma.js";
 import { logEvent } from "../lib/logger.js";
+import { twoYearAlertCutoff } from "./alert-matching.js";
 
 export function startCleanupWorker() {
     const worker = new Worker(
@@ -33,6 +34,20 @@ export function startCleanupWorker() {
                 where: { createdAt: { lt: scraperRunCutoff } },
             });
             logEvent("info", "cleanup.scraper_runs_removed", { count: removedScraperRuns });
+
+            // Two-year price alert lifecycle cleanup (NotificationOutbox cascades cleanly)
+            const alertCutoff = twoYearAlertCutoff();
+            const { count: removedExpiredAlerts } = await prisma.priceAlert.deleteMany({
+                where: { createdAt: { lt: alertCutoff } },
+            });
+            logEvent("info", "cleanup.expired_alerts_removed", { count: removedExpiredAlerts });
+
+            // 90-day SearchLog retention cleanup
+            const searchLogCutoff = new Date(Date.now() - 90 * 24 * 60 * 60 * 1000);
+            const { count: removedSearchLogs } = await prisma.searchLog.deleteMany({
+                where: { createdAt: { lt: searchLogCutoff } },
+            });
+            logEvent("info", "cleanup.search_logs_removed", { count: removedSearchLogs });
         },
         {
             connection: redis,

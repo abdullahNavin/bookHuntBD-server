@@ -402,6 +402,7 @@ export const ModelName = {
   Book: 'Book',
   BookCache: 'BookCache',
   ClickOut: 'ClickOut',
+  ContactInquiry: 'ContactInquiry',
   FeaturedItem: 'FeaturedItem',
   Listing: 'Listing',
   NewsletterSubscriber: 'NewsletterSubscriber',
@@ -431,7 +432,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "account" | "auditLog" | "book" | "bookCache" | "clickOut" | "featuredItem" | "listing" | "newsletterSubscriber" | "priceAlert" | "notificationOutbox" | "priceSnapshot" | "scraperRun" | "searchLog" | "session" | "setting" | "store" | "user" | "verification" | "wishlist"
+    modelProps: "account" | "auditLog" | "book" | "bookCache" | "clickOut" | "contactInquiry" | "featuredItem" | "listing" | "newsletterSubscriber" | "priceAlert" | "notificationOutbox" | "priceSnapshot" | "scraperRun" | "searchLog" | "session" | "setting" | "store" | "user" | "verification" | "wishlist"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -802,6 +803,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.ClickOutCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.ClickOutCountAggregateOutputType> | number
+        }
+      }
+    }
+    ContactInquiry: {
+      payload: Prisma.$ContactInquiryPayload<ExtArgs>
+      fields: Prisma.ContactInquiryFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ContactInquiryFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ContactInquiryPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ContactInquiryFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ContactInquiryPayload>
+        }
+        findFirst: {
+          args: Prisma.ContactInquiryFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ContactInquiryPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ContactInquiryFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ContactInquiryPayload>
+        }
+        findMany: {
+          args: Prisma.ContactInquiryFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ContactInquiryPayload>[]
+        }
+        create: {
+          args: Prisma.ContactInquiryCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ContactInquiryPayload>
+        }
+        createMany: {
+          args: Prisma.ContactInquiryCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.ContactInquiryCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ContactInquiryPayload>[]
+        }
+        delete: {
+          args: Prisma.ContactInquiryDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ContactInquiryPayload>
+        }
+        update: {
+          args: Prisma.ContactInquiryUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ContactInquiryPayload>
+        }
+        deleteMany: {
+          args: Prisma.ContactInquiryDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ContactInquiryUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.ContactInquiryUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ContactInquiryPayload>[]
+        }
+        upsert: {
+          args: Prisma.ContactInquiryUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ContactInquiryPayload>
+        }
+        aggregate: {
+          args: Prisma.ContactInquiryAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateContactInquiry>
+        }
+        groupBy: {
+          args: Prisma.ContactInquiryGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ContactInquiryGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ContactInquiryCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ContactInquiryCountAggregateOutputType> | number
         }
       }
     }
@@ -1963,6 +2038,19 @@ export const ClickOutScalarFieldEnum = {
 export type ClickOutScalarFieldEnum = (typeof ClickOutScalarFieldEnum)[keyof typeof ClickOutScalarFieldEnum]
 
 
+export const ContactInquiryScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  email: 'email',
+  category: 'category',
+  message: 'message',
+  status: 'status',
+  createdAt: 'createdAt'
+} as const
+
+export type ContactInquiryScalarFieldEnum = (typeof ContactInquiryScalarFieldEnum)[keyof typeof ContactInquiryScalarFieldEnum]
+
+
 export const FeaturedItemScalarFieldEnum = {
   id: 'id',
   kind: 'kind',
@@ -2017,8 +2105,13 @@ export type NewsletterSubscriberScalarFieldEnum = (typeof NewsletterSubscriberSc
 export const PriceAlertScalarFieldEnum = {
   id: 'id',
   userId: 'userId',
+  bookId: 'bookId',
+  bookKey: 'bookKey',
   listingId: 'listingId',
   title: 'title',
+  author: 'author',
+  titleNorm: 'titleNorm',
+  authorNorm: 'authorNorm',
   targetPrice: 'targetPrice',
   link: 'link',
   site: 'site',
@@ -2486,6 +2579,7 @@ export type GlobalOmitConfig = {
   book?: Prisma.BookOmit
   bookCache?: Prisma.BookCacheOmit
   clickOut?: Prisma.ClickOutOmit
+  contactInquiry?: Prisma.ContactInquiryOmit
   featuredItem?: Prisma.FeaturedItemOmit
   listing?: Prisma.ListingOmit
   newsletterSubscriber?: Prisma.NewsletterSubscriberOmit

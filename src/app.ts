@@ -20,6 +20,7 @@ import { metaRouter } from "./modules/meta.controller.js";
 import { clickoutsRouter } from "./modules/clickouts/clickouts.controller.js";
 import { adminRouter } from "./modules/admin/admin.controller.js";
 import { discoveryRouter } from "./modules/discovery/discovery.controller.js";
+import { contactRouter } from "./modules/contact/contact.controller.js";
 
 const app: Express = express();
 app.set("trust proxy", config.TRUST_PROXY_HOPS);
@@ -61,6 +62,7 @@ app.use("/api/meta", metaRouter);
 app.use("/api/out", clickoutsRouter);
 app.use("/api/admin", adminRouter);
 app.use("/api/discovery", discoveryRouter);
+app.use("/api/contact", contactRouter);
 
 // --- Health check ---------------------------------------------------
 app.get("/", (_req, res) => {

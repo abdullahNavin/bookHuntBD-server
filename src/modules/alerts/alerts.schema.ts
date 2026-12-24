@@ -30,12 +30,15 @@ const productUrlSchema = z.string().url().max(2048).refine(
 );
 
 export const createAlertSchema = z.object({
+    bookId: z.string().uuid().optional(),
     listingId: z.string().uuid().optional(),
     title: z.string().trim().min(1).max(240),
-    targetPrice: z.number().positive(),
-    link: productUrlSchema,
-    site: siteSchema,
+    author: z.string().trim().max(240).optional().nullable(),
+    targetPrice: z.number().finite().positive().max(100000),
+    link: productUrlSchema.optional(),
+    site: siteSchema.optional(),
 }).superRefine(({ link, site }, context) => {
+    if (!link || !site) return;
     try {
         const url = new URL(link);
         const expectedDomain = siteDomains[site];
@@ -48,7 +51,7 @@ export const createAlertSchema = z.object({
 });
 
 export const updateAlertSchema = z.object({
-    targetPrice: z.number().positive().optional(),
+    targetPrice: z.number().finite().positive().max(100000).optional(),
     isActive: z.boolean().optional(),
 });
 

@@ -2,8 +2,9 @@ import { randomUUID } from "node:crypto";
 import { Prisma } from "../../generated/prisma/client.js";
 import { prisma } from "../../lib/prisma.js";
 import { redis } from "../../lib/redis.js";
-import { disabledScrapers, scrapers, withTimeout } from "../../scrapers/index.js";
-import { filterBengaliQueryResults, hasMultiTermQueryMatch } from "../../scrapers/search-relevance.js";
+import { withTimeout } from "../../scrapers/index.js";
+import { getActiveScrapers } from "../stores/store.service.js";
+import { filterBengaliQueryResults, hasMultiTermQueryMatch, sortResultsByRelevance } from "../../scrapers/search-relevance.js";
 import { config } from "../../config.js";
 import { normalizeListingUrl } from "./listing-identity.js";
 import { normalizeIsbn } from "./isbn.js";
@@ -59,8 +60,7 @@ interface SearchStoreError {
     message: string;
 }
 
-function errorsForFailedSites(failedSites: string[]): SearchStoreError[] {
-    const disabledSites = new Set(disabledScrapers.map((scraper) => scraper.site));
+function errorsForFailedSites(failedSites: string[], disabledSites: Set<string>): SearchStoreError[] {
     return failedSites.map((site) => disabledSites.has(site)
         ? { site, code: "STORE_DISABLED", message: "This bookshop is temporarily unavailable." }
         : { site, code: "UPSTREAM_UNAVAILABLE", message: "This bookshop could not be checked." }
@@ -121,7 +121,7 @@ function createResponse(
         message: "This bookshop could not be checked.",
     }))
 ): SearchResponse {
-    const { results: filteredResults, facets } = applySearchOptions(addAffiliateLinks(results), filters);
+    const { results: filteredResults, facets } = applySearchOptions(addAffiliateLinks(results), filters, normalizedQuery);
     const total = filteredResults.length;
     const start = (page - 1) * limit;
 
@@ -316,13 +316,15 @@ export async function searchBooks(params: SearchQuery): Promise<SearchResponse> 
         stock: params.stock,
     };
     const normalizedQuery = query.toLowerCase().trim();
+    const { enabled: activeScrapers, disabled: inactiveScrapers } = await getActiveScrapers();
+    const disabledSiteSet = new Set(inactiveScrapers.map((scraper) => scraper.site));
 
     // Step 1: use cached retailer listings while they are within their freshness window.
     const cachedResults = await prisma.bookCache.findMany({
         where: {
             query: normalizedQuery,
             expiresAt: { gt: new Date() },
-            site: { in: scrapers.map((scraper) => scraper.site) },
+            site: { in: activeScrapers.map((scraper) => scraper.site) },
         },
         select: {
             id: true,
@@ -363,14 +365,14 @@ export async function searchBooks(params: SearchQuery): Promise<SearchResponse> 
             const identifiedResults = await attachListingIds(cacheSafeResults);
             const failed = [...new Set([
                 ...cachedResults.flatMap((row) => row.failedSites),
-                ...disabledScrapers.map((scraper) => scraper.site),
+                ...inactiveScrapers.map((scraper) => scraper.site),
             ])];
             const fetchedAt = cachedResults.reduce(
                 (latest, row) => row.createdAt > latest ? row.createdAt : latest,
                 cachedResults[0].createdAt
             );
 
-            return createResponse(identifiedResults, true, failed, fetchedAt, normalizedQuery, page, limit, filters, errorsForFailedSites(failed));
+            return createResponse(identifiedResults, true, failed, fetchedAt, normalizedQuery, page, limit, filters, errorsForFailedSites(failed, disabledSiteSet));
         }
     }
 
@@ -383,9 +385,9 @@ export async function searchBooks(params: SearchQuery): Promise<SearchResponse> 
             if (Array.isArray(emptyResult.failed) && emptyResult.fetchedAt) {
                 const failed = [...new Set([
                     ...emptyResult.failed,
-                    ...disabledScrapers.map((scraper) => scraper.site),
+                    ...inactiveScrapers.map((scraper) => scraper.site),
                 ])];
-                return createResponse([], true, failed, new Date(emptyResult.fetchedAt), normalizedQuery, page, limit, filters, errorsForFailedSites(failed));
+                return createResponse([], true, failed, new Date(emptyResult.fetchedAt), normalizedQuery, page, limit, filters, errorsForFailedSites(failed, disabledSiteSet));
             }
         }
     } catch (error) {
@@ -394,7 +396,7 @@ export async function searchBooks(params: SearchQuery): Promise<SearchResponse> 
 
     // Step 2: scrape enabled stores concurrently, skipping retailers whose circuit is open.
     const scraperStartedAt = new Map<string, number>();
-    const settled = await Promise.allSettled(scrapers.map((scraper) => {
+    const settled = await Promise.allSettled(activeScrapers.map((scraper) => {
         if (isScraperCircuitOpen(scraper.site)) {
             return Promise.reject(new ScraperCircuitOpenError(scraper.site));
         }
@@ -403,14 +405,14 @@ export async function searchBooks(params: SearchQuery): Promise<SearchResponse> 
     }));
 
     const results: BookResult[] = [];
-    const failed = new Set(disabledScrapers.map((scraper) => scraper.site));
+    const failed = new Set(inactiveScrapers.map((scraper) => scraper.site));
     const storeErrors = new Map<string, SearchStoreError>(
-        errorsForFailedSites([...failed]).map((error) => [error.site, error])
+        errorsForFailedSites([...failed], disabledSiteSet).map((error) => [error.site, error])
     );
     const scraperRuns: Prisma.ScraperRunCreateManyInput[] = [];
 
     settled.forEach((outcome, index) => {
-        const scraper = scrapers[index];
+        const scraper = activeScrapers[index];
         if (outcome.status === "rejected") {
             failed.add(scraper.site);
             const reason = outcome.reason;
@@ -539,9 +541,10 @@ export async function suggestBooks(rawQuery: string) {
     const searchableQuery = rawQuery.normalize("NFKC").trim();
 
     const cutoff = new Date(Date.now() - 90 * 24 * 60 * 60 * 1000);
+    const { enabled: activeScrapers } = await getActiveScrapers();
     const rows = await prisma.listing.findMany({
         where: {
-            site: { in: scrapers.map((scraper) => scraper.site) },
+            site: { in: activeScrapers.map((scraper) => scraper.site) },
             lastSeenAt: { gte: cutoff },
             OR: [
                 { title: { contains: searchableQuery, mode: "insensitive" } },
@@ -595,7 +598,8 @@ type SortOption = "price_asc" | "price_desc" | "discount_desc" | "site_asc";
 
 function applySearchOptions(
     results: BookResult[],
-    filters: SearchFilters
+    filters: SearchFilters,
+    query: string
 ): { results: BookResult[]; facets: SearchFacets } {
     const sites = filters.site
         ? filters.site.split(",").map((value) => value.trim()).filter((value) => value.length > 0)
@@ -614,21 +618,7 @@ function applySearchOptions(
         return true;
     });
 
-    const stableTieBreak = (a: BookResult, b: BookResult) =>
-        a.site.localeCompare(b.site) || (a.id ?? a.link).localeCompare(b.id ?? b.link);
-
-    const sorted = [...filtered].sort((a, b) => {
-        switch (filters.sort as SortOption) {
-            case "price_desc":
-                return (b.price - a.price) || stableTieBreak(a, b);
-            case "discount_desc":
-                return ((b.discount ?? 0) - (a.discount ?? 0)) || stableTieBreak(a, b);
-            case "site_asc":
-                return a.site.localeCompare(b.site) || stableTieBreak(a, b);
-            default:
-                return (a.price - b.price) || stableTieBreak(a, b);
-        }
-    });
+    const sorted = sortResultsByRelevance(query, filtered, filters.sort as SortOption);
 
     const prices = filtered.map((book) => book.price);
     const facets: SearchFacets = {

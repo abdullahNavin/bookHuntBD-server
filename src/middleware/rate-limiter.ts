@@ -108,3 +108,9 @@ export const adminRateLimiter = createRateLimiter({
     keyPrefix: "rl:admin",
     keyResolver: (req) => req.user?.id,
 });
+
+export const contactRateLimiter = createRateLimiter({
+    windowMs: 15 * 60_000,
+    max: 5,
+    keyPrefix: "rl:contact",
+});

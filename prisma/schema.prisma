@@ -49,9 +49,10 @@ model Book {
   publisher  String?
   edition    String?
   format     String?
-  createdAt  DateTime  @default(now())
+  createdAt  DateTime     @default(now())
   updatedAt  DateTime
   listings   Listing[]
+  priceAlerts PriceAlert[]
 
   @@index([authorNorm])
   @@index([titleNorm])
@@ -91,6 +92,18 @@ model ClickOut {
 
   @@index([createdAt])
   @@index([site, createdAt])
+}
+
+model ContactInquiry {
+  id        String   @id @default(uuid())
+  name      String
+  email     String
+  category  String
+  message   String
+  status    String   @default("NEW")
+  createdAt DateTime @default(now())
+
+  @@index([status, createdAt])
 }
 
 model FeaturedItem {
@@ -155,11 +168,16 @@ model NewsletterSubscriber {
 model PriceAlert {
   id                 String               @id @default(uuid())
   userId             String
+  bookId             String?
+  bookKey            String
   listingId          String?
   title              String
-  targetPrice        Float
-  link               String
-  site               String
+  author             String?
+  titleNorm          String
+  authorNorm         String?
+  targetPrice        Decimal              @db.Decimal(12, 2)
+  link               String?
+  site               String?
   notifiedAt         DateTime?
   isActive           Boolean              @default(true)
   createdAt          DateTime             @default(now())
@@ -170,14 +188,16 @@ model PriceAlert {
   triggerGeneration  Int                  @default(0)
   notificationStatus String               @default("NOT_REQUIRED")
   user               User                 @relation(fields: [userId], references: [id], onDelete: Cascade)
+  book               Book?                @relation(fields: [bookId], references: [id], onDelete: SetNull)
   listing            Listing?             @relation(fields: [listingId], references: [id], onDelete: SetNull)
   notifications      NotificationOutbox[]
 
-  @@unique([userId, site, link])
-  @@unique([userId, site, listingId])
+  @@unique([userId, bookKey])
   @@index([isActive, notifiedAt])
   @@index([userId])
+  @@index([bookId])
   @@index([listingId])
+  @@index([createdAt])
 }
 
 model NotificationOutbox {
