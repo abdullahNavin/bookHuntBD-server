@@ -35,7 +35,7 @@ router.get("/", async (_req, res) => {
 router.get("/promotions", async (req, res) => {
     try {
         const promotions = await getPublicPromotions();
-        res.setHeader("Cache-Control", "public, max-age=30, stale-while-revalidate=120");
+        res.setHeader("Cache-Control", "no-store");
         res.json(promotions);
     } catch (error) {
         logEvent("warn", "meta.promotions_failed", { requestId: req.requestId ?? null, errorType: error instanceof Error ? error.name : "UnknownError" });

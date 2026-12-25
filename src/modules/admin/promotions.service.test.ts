@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { validatePromotionPayload } from "./promotions.service.js";
 
-test("sponsor banner accepts valid https URLs and rejects javascript: URLs", () => {
+test("sponsor banner accepts valid https or relative URLs and rejects javascript: URLs", () => {
     const valid = validatePromotionPayload("home_sponsor_banner", {
         enabled: true,
         title: "Book Fair",
@@ -11,6 +11,15 @@ test("sponsor banner accepts valid https URLs and rejects javascript: URLs", () 
         altText: "Book Fair Banner",
     });
     assert.equal(valid.enabled, true);
+
+    const relativeValid = validatePromotionPayload("search_sponsor_banner", {
+        enabled: true,
+        title: "Local Banner",
+        imageUrl: "/images/hero-books.png",
+        destinationUrl: "/search?query=atomic",
+        altText: "Local Banner",
+    });
+    assert.equal(relativeValid.enabled, true);
 
     assert.throws(() => {
         validatePromotionPayload("home_sponsor_banner", {
@@ -29,12 +38,39 @@ test("sponsor banner accepts valid https URLs and rejects javascript: URLs", () 
     });
 });
 
-test("entry modal validates fields and defaults cleanly", () => {
-    const modal = validatePromotionPayload("entry_modal", {
+test("enabled sponsor banner requires both imageUrl and destinationUrl", () => {
+    assert.throws(() => {
+        validatePromotionPayload("home_sponsor_banner", {
+            enabled: true,
+            imageUrl: "",
+            destinationUrl: "https://example.com",
+        });
+    });
+
+    assert.throws(() => {
+        validatePromotionPayload("search_sponsor_banner", {
+            enabled: true,
+            imageUrl: "https://example.com/img.png",
+            destinationUrl: "",
+        });
+    });
+});
+
+test("entry modal validates fields and requires title + description/image when enabled", () => {
+    const disabledModal = validatePromotionPayload("entry_modal", {
         enabled: false,
         title: "Welcome",
         description: "Compare book prices across Bangladesh.",
     });
-    assert.equal(modal.enabled, false);
-    assert.equal(modal.title, "Welcome");
+    assert.equal(disabledModal.enabled, false);
+    assert.equal(disabledModal.title, "Welcome");
+
+    assert.throws(() => {
+        validatePromotionPayload("entry_modal", {
+            enabled: true,
+            title: "Welcome",
+            description: "",
+            imageUrl: "",
+        });
+    });
 });

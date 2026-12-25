@@ -3,19 +3,38 @@ import { z } from "zod";
 import { Prisma } from "../../generated/prisma/client.js";
 import { prisma } from "../../lib/prisma.js";
 
-const httpUrlSchema = z.string().trim().url().max(2048).refine(
-    (value) => value.startsWith("https://") || value.startsWith("http://"),
-    "URL must use HTTP or HTTPS"
-);
+function isSafeUrlOrPath(value: string): boolean {
+    if (value.startsWith("/") && !value.startsWith("//")) {
+        return true;
+    }
+    try {
+        const parsed = new URL(value);
+        return (parsed.protocol === "https:" || parsed.protocol === "http:") && !parsed.username && !parsed.password;
+    } catch {
+        return false;
+    }
+}
 
-const optionalHttpUrlSchema = z.union([httpUrlSchema, z.literal("")]).optional().transform((v) => v || "");
+const safeUrlSchema = z.string().trim().max(2048).refine(
+    (value) => value === "" || isSafeUrlOrPath(value),
+    "URL must start with https://, http://, or /"
+);
 
 export const sponsorBannerSchema = z.object({
     enabled: z.boolean().default(false),
     title: z.string().trim().max(120).default(""),
-    imageUrl: optionalHttpUrlSchema,
-    destinationUrl: optionalHttpUrlSchema,
+    imageUrl: safeUrlSchema.default(""),
+    destinationUrl: safeUrlSchema.default(""),
     altText: z.string().trim().max(160).default("Sponsored promotion"),
+}).superRefine((data, ctx) => {
+    if (data.enabled) {
+        if (!data.imageUrl) {
+            ctx.addIssue({ code: z.ZodIssueCode.custom, path: ["imageUrl"], message: "Image URL is required when banner is enabled" });
+        }
+        if (!data.destinationUrl) {
+            ctx.addIssue({ code: z.ZodIssueCode.custom, path: ["destinationUrl"], message: "Destination URL is required when banner is enabled" });
+        }
+    }
 });
 
 export const homePromoPlacementSchema = z.object({
@@ -24,17 +43,35 @@ export const homePromoPlacementSchema = z.object({
     title: z.string().trim().max(120).default(""),
     description: z.string().trim().max(300).default(""),
     ctaLabel: z.string().trim().max(40).default("Learn more"),
-    imageUrl: optionalHttpUrlSchema,
-    destinationUrl: optionalHttpUrlSchema,
+    imageUrl: safeUrlSchema.default(""),
+    destinationUrl: safeUrlSchema.default(""),
+}).superRefine((data, ctx) => {
+    if (data.enabled) {
+        if (!data.title) {
+            ctx.addIssue({ code: z.ZodIssueCode.custom, path: ["title"], message: "Title is required when promotion is enabled" });
+        }
+        if (!data.destinationUrl) {
+            ctx.addIssue({ code: z.ZodIssueCode.custom, path: ["destinationUrl"], message: "Destination URL is required when promotion is enabled" });
+        }
+    }
 });
 
 export const entryModalSchema = z.object({
     enabled: z.boolean().default(false),
     title: z.string().trim().max(120).default(""),
     description: z.string().trim().max(400).default(""),
-    imageUrl: optionalHttpUrlSchema,
+    imageUrl: safeUrlSchema.default(""),
     ctaLabel: z.string().trim().max(40).default(""),
-    destinationUrl: optionalHttpUrlSchema,
+    destinationUrl: safeUrlSchema.default(""),
+}).superRefine((data, ctx) => {
+    if (data.enabled) {
+        if (!data.title) {
+            ctx.addIssue({ code: z.ZodIssueCode.custom, path: ["title"], message: "Title is required when modal is enabled" });
+        }
+        if (!data.description && !data.imageUrl) {
+            ctx.addIssue({ code: z.ZodIssueCode.custom, path: ["description"], message: "Provide a description or image URL when modal is enabled" });
+        }
+    }
 });
 
 export const PROMOTION_KEYS = [
