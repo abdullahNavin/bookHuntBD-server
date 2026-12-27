@@ -3,6 +3,11 @@ import { prismaAdapter } from "better-auth/adapters/prisma";
 import { prisma } from "./prisma.js";
 import { config } from "../config.js";
 
+const isHttpsAuth = config.BETTER_AUTH_URL.startsWith("https://");
+const isCrossOriginFrontend =
+    new URL(config.FRONTEND_URL).origin !== new URL(config.BETTER_AUTH_URL).origin;
+const useCrossSiteCookies = isHttpsAuth && isCrossOriginFrontend;
+
 export const auth = betterAuth({
     database: prismaAdapter(prisma, {
         provider: "postgresql",
@@ -19,4 +24,17 @@ export const auth = betterAuth({
         },
     },
     trustedOrigins: [config.FRONTEND_URL],
+    ...(useCrossSiteCookies
+        ? {
+            advanced: {
+                useSecureCookies: true,
+                defaultCookieAttributes: {
+                    sameSite: "none",
+                    secure: true,
+                    httpOnly: true,
+                    path: "/",
+                },
+            },
+        }
+        : {}),
 });
